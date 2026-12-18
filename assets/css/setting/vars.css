@@ -1,0 +1,30 @@
+:root {
+    /* 메인 폰트 */
+    --mainEng-font: "Unbounded";
+    --mainKor-font: "Pretendard";
+
+    /* 프로젝트별 폰트 */
+    --hince2-font: "SUIT Variable";
+    --dasique1-font: "HiKR";
+    --dasique2-font: "Cafe24 Loving u";
+    --bighit-font: "Teko";
+
+    /* 메인 컬러 */
+    --mainBg: #121212;
+    --mainColor: #ffffff;
+    --pointColor: #ffa3cf;
+    --pointColor2: #ffcce8;
+
+    /* 기본 폰트 설정 */
+    font-family: var(--mainEng-font), var(--mainKor-font), sans-serif;
+    font-size: 16px;
+
+    /* 폰트 렌더링 설정 */
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* 아이폰 가로 모드에서 글씨 확대 방지 */
+    -webkit-text-size-adjust: 100%;
+}

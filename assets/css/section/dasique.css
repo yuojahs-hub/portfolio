@@ -1,0 +1,613 @@
+/* Detail Page */
+#main {
+    padding-bottom: 15.625vw;
+}
+
+.dasique-page {
+    --detail-bg: #121212;
+    --detail-pink: #ffa3cf;
+    --detail-white: #f6f6f6;
+    --detail-view-icon: url("../../img/icon/playaBotton-pink.png");
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    padding: 8.3vw 0 6vw;
+
+    background: var(--detail-bg);
+    color: var(--detail-white);
+
+    font-family: var(--mainEng-font, "Unbounded"), sans-serif;
+}
+
+.dasique-page .detail-content {
+    width: 79vw;
+
+    margin-left: 3.25vw;
+}
+
+.dasique-page .detail-category {
+    margin: 0 0 4.2vw;
+
+    color: var(--detail-bg);
+
+    font-size: 2.65vw;
+    font-weight: 500;
+    line-height: 1.1;
+
+    -webkit-text-stroke: 0;
+
+    text-shadow:
+        1px 0 var(--detail-pink),
+        -1px 0 var(--detail-pink),
+        0 1px var(--detail-pink),
+        0 -1px var(--detail-pink),
+        0.7px 0.7px var(--detail-pink),
+        -0.7px 0.7px var(--detail-pink),
+        0.7px -0.7px var(--detail-pink),
+        -0.7px -0.7px var(--detail-pink);
+}
+
+.dasique-page .detail-name {
+    margin: 0 0 1.8vw;
+
+    color: var(--detail-pink);
+
+    font-size: 2.15vw;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+/* Project Layout */
+
+.dasique-page .detail-hero {
+    display: grid;
+
+    width: 82.3vw;
+
+    grid-template-columns:
+        minmax(0, 32.5vw)
+        minmax(0, 42.8vw);
+
+    align-items: start;
+
+    gap: 7vw;
+}
+
+.dasique-page .detail-image {
+    width: 100%;
+
+    aspect-ratio: 423 / 553;
+
+    overflow: hidden;
+}
+
+.dasique-page .detail-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* Project Information */
+
+.dasique-page .detail-summary {
+    min-width: 0;
+
+    padding-top: 6.3vw;
+}
+
+.dasique-page .detail-summary__head {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        9.2vw;
+
+    align-items: center;
+
+    gap: 0.7vw;
+}
+
+.dasique-page .detail-summary__head > div {
+    min-width: 0;
+}
+
+.dasique-page .detail-title {
+    margin: 0;
+
+    color: var(--detail-pink);
+
+    font-size: 1.9vw;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+
+    white-space: nowrap;
+}
+
+.dasique-page .detail-subtitle {
+    margin: 0.2vw 0 0;
+
+    color: var(--detail-pink);
+
+    font-size: 1.44vw;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+
+    white-space: nowrap;
+}
+
+/* Full View Button */
+
+.dasique-page .detail-full-view {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.35vw;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 4.15vw;
+
+    padding: 0 0.5vw;
+
+    border: 1px solid var(--detail-pink);
+    border-radius: 999px;
+
+    background: var(--detail-bg);
+    color: var(--detail-pink);
+
+    font-family: inherit;
+    font-size: 1vw;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.dasique-page .detail-full-view__icon {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 0.9vw;
+
+    aspect-ratio: 1;
+
+    background: currentColor;
+
+    -webkit-mask: var(--detail-view-icon) center / contain no-repeat;
+    mask: var(--detail-view-icon) center / contain no-repeat;
+}
+
+.dasique-page .detail-full-view:hover,
+.dasique-page .detail-full-view:focus-visible {
+    background: var(--detail-pink);
+    color: var(--detail-bg);
+}
+
+.dasique-page .detail-full-view:focus-visible {
+    outline: 2px solid var(--detail-pink);
+    outline-offset: 4px;
+}
+
+/* Description */
+
+.dasique-page .detail-description {
+    margin: 1.4vw 0 4.1vw;
+
+    font-family: var(--mainKor-font, "Pretendard"), sans-serif;
+    font-size: 1vw;
+    font-weight: 400;
+    line-height: 1.45;
+
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+/* Tool, Role, Typo */
+
+.dasique-page .detail-specs {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 11.2vw))
+        minmax(0, 1fr);
+
+    gap: 1.8vw;
+
+    margin: 0;
+    padding: 0;
+}
+
+.dasique-page .detail-specs > div {
+    min-width: 0;
+}
+
+.dasique-page .detail-specs dt,
+.dasique-page .detail-palette h4 {
+    margin: 0 0 0.6vw;
+
+    color: var(--detail-pink);
+
+    font-size: 1.34vw;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.dasique-page .detail-specs dd {
+    margin: 0;
+
+    font-size: 1.05vw;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.dasique-page .detail-typo__row--hikr {
+    font-family: var(--dasique1-font), sans-serif;
+
+    font-size: 1.1em;
+}
+
+.dasique-page .detail-typo__row--loving {
+    font-family: var(--dasique2-font), cursive;
+
+    font-size: 1.2em;
+}
+
+.dasique-page .detail-typo {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.35vw;
+}
+
+.dasique-page .detail-typo__row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 3.4vw);
+
+    align-items: center;
+
+    gap: 0.7vw;
+
+    min-height: 1.15vw;
+}
+
+.dasique-page .detail-typo__row img {
+    display: block;
+
+    width: auto;
+    max-width: 100%;
+    max-height: 1.2em;
+
+    object-fit: contain;
+    object-position: left center;
+}
+
+.dasique-page .detail-typo__row--suit {
+    font-family: "SUIT", var(--mainKor-font, "Pretendard"), sans-serif;
+
+    font-size: 1.03vw;
+}
+
+.dasique-page .detail-typo__sample {
+    color: #997d8c;
+
+    font-size: 0.85em;
+}
+
+/* Color Palette */
+
+.dasique-page .detail-palette {
+    margin-top: 0.7vw;
+}
+
+.dasique-page .detail-palette__list {
+    display: grid;
+
+    grid-template-columns: repeat(3, 6.2vw);
+
+    gap: 1.95vw;
+
+    margin: 1.7vw 0 0;
+
+    padding: 0;
+
+    list-style: none;
+}
+
+.dasique-page .detail-palette__list li {
+    text-align: center;
+
+    font-size: 0.95vw;
+    line-height: 1.25;
+}
+
+.dasique-page .detail-palette__list li span {
+    display: block;
+}
+
+.dasique-page .detail-palette__list li span:last-child {
+    font-size: 0.83em;
+
+    white-space: nowrap;
+}
+
+.dasique-page .detail-palette__swatch {
+    width: 100%;
+    height: 3.9vw;
+
+    margin-bottom: 0.4vw;
+
+    border-radius: 0.45vw;
+
+    background: var(--swatch);
+}
+
+/* Full Mockup */
+
+.dasique-page .detail-wall {
+    width: 100%;
+
+    margin-top: 2.6vw;
+}
+
+.dasique-page .detail-wall img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+/* Full View Modal */
+
+.dasique-page .detail-gallery {
+    position: fixed;
+
+    box-sizing: border-box;
+
+    width: min(86vw, 760px);
+
+    max-width: calc(100vw - 24px);
+    max-height: calc(100svh - 32px);
+
+    margin: auto;
+    padding: 0;
+
+    overflow: auto;
+
+    border: 1px solid var(--detail-pink);
+    border-radius: 10px;
+
+    background: var(--detail-bg);
+    color: var(--detail-pink);
+}
+
+.dasique-page .detail-gallery:not([open]) {
+    display: none;
+}
+
+.dasique-page .detail-gallery::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+
+    backdrop-filter: blur(7px);
+}
+
+.dasique-page .detail-gallery__inner {
+    padding: 0 18px 18px;
+}
+
+.dasique-page .detail-gallery__head {
+    position: sticky;
+
+    top: 0;
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 16px 0;
+
+    background: var(--detail-bg);
+}
+
+.dasique-page .detail-gallery__head h2 {
+    margin: 0;
+
+    font-size: clamp(14px, 1.2vw, 22px);
+    font-weight: 500;
+}
+
+.dasique-page .detail-gallery__close {
+    padding: 0 6px;
+
+    border: 0;
+
+    background: transparent;
+    color: var(--detail-pink);
+
+    font-size: 34px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.dasique-page .detail-gallery__image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+html.dasique-gallery-open {
+    overflow: hidden;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    .dasique-page {
+        padding: 100px 5vw 40px;
+    }
+
+    .dasique-page .detail-content {
+        width: 100%;
+
+        margin-left: 0;
+    }
+
+    .dasique-page .detail-category {
+        margin-bottom: 28px;
+
+        font-size: 28px;
+    }
+
+    .dasique-page .detail-name {
+        margin-bottom: 14px;
+
+        font-size: 24px;
+    }
+
+    .dasique-page .detail-hero {
+        width: 100%;
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+    }
+
+    .dasique-page .detail-summary {
+        padding-top: 0;
+    }
+
+    .dasique-page .detail-summary__head {
+        grid-template-columns: minmax(0, 1fr) 106px;
+
+        gap: 8px;
+    }
+
+    .dasique-page .detail-title {
+        font-size: 18px;
+
+        white-space: normal;
+    }
+
+    .dasique-page .detail-subtitle {
+        font-size: 13px;
+
+        white-space: normal;
+    }
+
+    .dasique-page .detail-full-view {
+        height: 38px;
+
+        font-size: 10px;
+
+        gap: 4px;
+    }
+
+    .dasique-page .detail-full-view__icon {
+        width: 10px;
+    }
+
+    .dasique-page .detail-description {
+        margin: 18px 0 24px;
+
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    .dasique-page .detail-specs {
+        grid-template-columns: 1fr 0.65fr 1.5fr;
+
+        gap: 12px;
+    }
+
+    .dasique-page .detail-specs dt,
+    .dasique-page .detail-palette h4 {
+        font-size: 15px;
+
+        margin-bottom: 8px;
+    }
+
+    .dasique-page .detail-specs dd {
+        font-size: 11px;
+    }
+
+    .dasique-page .detail-typo {
+        gap: 5px;
+    }
+
+    .dasique-page .detail-typo__row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 5px;
+
+        min-height: 13px;
+    }
+
+    .dasique-page .detail-typo__row img {
+        max-height: 13px;
+    }
+
+    .dasique-page .detail-typo__row--suit {
+        font-size: 12px;
+    }
+
+    .dasique-page .detail-palette {
+        margin-top: 24px;
+    }
+
+    .dasique-page .detail-palette__list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 12px;
+
+        margin-top: 12px;
+    }
+
+    .dasique-page .detail-palette__list li {
+        font-size: 11px;
+    }
+
+    .dasique-page .detail-palette__swatch {
+        height: 42px;
+
+        margin-bottom: 6px;
+
+        border-radius: 5px;
+    }
+
+    .dasique-page .detail-wall {
+        margin-top: 32px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .dasique-page .detail-full-view {
+        transition: none;
+    }
+}

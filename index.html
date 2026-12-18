@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>YUJOA — PORTFOLIO (2026)</title>
+
+        <link rel="stylesheet" href="assets/css/setting/font.css" />
+        <link rel="stylesheet" href="assets/css/setting/vars.css" />
+        <link rel="stylesheet" href="assets/css/setting/common.css" />
+        <link rel="stylesheet" href="assets/css/setting/reset.css" />
+
+        <link rel="stylesheet" href="assets/css/section/header.css" />
+        <link rel="stylesheet" href="assets/css/section/homeview.css" />
+        <link rel="stylesheet" href="assets/css/section/footer.css" />
+    </head>
+
+    <body>
+        <!-- HEADER -->
+        <header id="header" class="site-header">
+            <a class="header-logo" href="index.html" aria-label="YUJOA 홈">
+                <img src="assets/img/logo/logoWhite.png" alt="" />
+                <span class="pixel-star" aria-hidden="true"></span>
+            </a>
+
+            <div class="header-marquee" aria-hidden="true">
+                <div class="header-marquee__track">
+                    <div class="header-marquee__group">
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                    </div>
+
+                    <div class="header-marquee__group">
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-navigation">
+                <button
+                    class="header-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="header-menu"
+                >
+                    MENU <span class="header-toggle__mark">+</span>
+                </button>
+
+                <nav class="header-menu" id="header-menu" aria-label="주 메뉴" hidden>
+                    <a class="header-menu__link" href="assets/type/about.html"> ABOUT </a>
+
+                    <div class="header-menu__project">
+                        <a class="header-menu__link" href="assets/type/project.html"> PROJECT </a>
+
+                        <ul class="header-menu__categories">
+                            <li>
+                                <button
+                                    class="header-menu__category"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="video-menu"
+                                >
+                                    <span>VIDEO</span>
+                                </button>
+
+                                <div class="header-submenu" id="video-menu" inert>
+                                    <a href="assets/type/fwee.html">FWEE</a>
+                                    <a href="assets/type/audition.html">AUCTION</a>
+                                    <a href="assets/type/cellFusionC.html">Cell Fusion C</a>
+                                </div>
+                            </li>
+
+                            <li>
+                                <button
+                                    class="header-menu__category"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="design-menu"
+                                >
+                                    <span>DESIGN</span>
+                                </button>
+
+                                <div class="header-submenu" id="design-menu" inert>
+                                    <a href="assets/type/hince.html">hince</a>
+                                    <a href="assets/type/dasique.html">dasique</a>
+                                </div>
+                            </li>
+
+                            <li>
+                                <button
+                                    class="header-menu__category"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="web-menu"
+                                >
+                                    <span>WEB</span>
+                                </button>
+
+                                <div class="header-submenu" id="web-menu" inert>
+                                    <a href="assets/type/bighit.html">BIGHIT</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a class="header-menu__link" href="assets/type/contact.html"> CONTACT </a>
+                    <p class="header-menu__footer">YUJOA PORTFOLIO</p>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main">
+            <!-- MAIN HERO -->
+            <section class="hero" id="home" aria-labelledby="hero-title">
+                <h1 class="hero__title" id="hero-title">UNDEFINED</h1>
+
+                <canvas class="hero__type-canvas" aria-hidden="true"></canvas>
+
+                <canvas class="hero__glass-canvas" aria-hidden="true"></canvas>
+
+                <a href="#navigation" class="hero__scroll">
+                    [SCROLL DOWN
+                    <img src="assets/img/icon/arrow-down.png" alt="" />
+                    ]
+                </a>
+            </section>
+
+            <!-- 3D NAVIGATION -->
+            <section
+                class="portal"
+                id="navigation"
+                aria-label="페이지 선택"
+                aria-roledescription="carousel"
+                tabindex="0"
+            >
+                <div class="portal__stage">
+                    <canvas class="portal__floor" aria-hidden="true"></canvas>
+
+                    <div class="portal__orbit">
+                        <!-- ABOUT -->
+                        <a
+                            href="assets/type/about.html"
+                            class="portal-card is-active"
+                            data-index="0"
+                            aria-current="true"
+                        >
+                            <div class="portal-card__bar">
+                                <span class="portal-card__app">
+                                    <i aria-hidden="true"></i>
+                                    ABOUT.EXE
+                                </span>
+
+                                <span class="portal-card__controls" aria-hidden="true">
+                                    <i>−</i>
+                                    <i>□</i>
+                                    <i>×</i>
+                                </span>
+                            </div>
+
+                            <div class="portal-card__body">
+                                <span class="portal-card__word" data-text="ABOUT">ABOUT</span>
+                            </div>
+                        </a>
+
+                        <!-- PROJECT -->
+                        <a href="assets/type/project.html" class="portal-card" data-index="1">
+                            <div class="portal-card__bar">
+                                <span class="portal-card__app">
+                                    <i aria-hidden="true"></i>
+                                    PROJECT.EXE
+                                </span>
+
+                                <span class="portal-card__controls" aria-hidden="true">
+                                    <i>−</i>
+                                    <i>□</i>
+                                    <i>×</i>
+                                </span>
+                            </div>
+
+                            <div class="portal-card__body">
+                                <span class="portal-card__word" data-text="PROJECT">PROJECT</span>
+                            </div>
+                        </a>
+
+                        <!-- CONTACT -->
+                        <a href="assets/type/contact.html" class="portal-card" data-index="2">
+                            <div class="portal-card__bar">
+                                <span class="portal-card__app">
+                                    <i aria-hidden="true"></i>
+                                    CONTACT.EXE
+                                </span>
+
+                                <span class="portal-card__controls" aria-hidden="true">
+                                    <i>−</i>
+                                    <i>□</i>
+                                    <i>×</i>
+                                </span>
+                            </div>
+
+                            <div class="portal-card__body">
+                                <span class="portal-card__word" data-text="CONTACT">CONTACT</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CONTROLLER -->
+                <div class="portal__navigation">
+                    <div class="portal__controls">
+                        <button
+                            type="button"
+                            class="portal-arrow portal-arrow--prev"
+                            aria-label="이전 페이지"
+                        >
+                            <span class="pixel-chevron" aria-hidden="true"></span>
+                        </button>
+
+                        <a
+                            href="assets/type/about.html"
+                            class="portal__active-link"
+                            aria-live="polite"
+                        >
+                            ABOUT
+                        </a>
+
+                        <button
+                            type="button"
+                            class="portal-arrow portal-arrow--next"
+                            aria-label="다음 페이지"
+                        >
+                            <span class="pixel-chevron" aria-hidden="true"></span>
+                        </button>
+                    </div>
+
+                    <div class="portal__dots">
+                        <button
+                            type="button"
+                            data-dot="0"
+                            class="is-active"
+                            aria-label="ABOUT 선택"
+                            aria-pressed="true"
+                        ></button>
+
+                        <button
+                            type="button"
+                            data-dot="1"
+                            aria-label="PROJECT 선택"
+                            aria-pressed="false"
+                        ></button>
+
+                        <button
+                            type="button"
+                            data-dot="2"
+                            aria-label="CONTACT 선택"
+                            aria-pressed="false"
+                        ></button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer id="footer" class="site-footer">
+            <div class="footer-top">
+                <div class="footer-group">
+                    <h2>MENU</h2>
+
+                    <nav class="footer-links">
+                        <a href="assets/type/about.html">
+                            ABOUT
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+
+                        <a href="assets/type/project.html">
+                            PROJECT
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+
+                        <a href="assets/type/contact.html">
+                            CONTACT
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="footer-group footer-group--contact">
+                    <h2>CONTACT</h2>
+
+                    <nav class="footer-links">
+                        <a href="assets/type/contact.html#email">
+                            E-MAIL
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+
+                        <a href="assets/type/contact.html#phone">
+                            PHONE
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <a href="index.html" class="footer-wordmark">YUJOA</a>
+
+            <div class="footer-bottom">
+                <span>© 2026 YuJoa. Designed &amp; built by YuJoa.</span>
+                <span>DESIGN &amp; PUBLISHING</span>
+            </div>
+            <a href="#" class="footer__back-to-top" aria-label="맨 위로 이동">
+                <img src="assets/img/icon/arrow-top.png" alt="" />
+            </a>
+        </footer>
+
+        <!-- SCRIPT -->
+        <script src="assets/js/header.js"></script>
+        <script src="assets/js/homeview.js" defer></script>
+        <script type="module" src="assets/js/hero3d.js"></script>
+    </body>
+</html>

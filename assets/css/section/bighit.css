@@ -1,0 +1,677 @@
+/* Detail Page */
+
+.bighit-page {
+    --detail-bg: #121212;
+    --detail-pink: #ffa3cf;
+    --detail-white: #f6f6f6;
+    --detail-sample: #997d8c;
+    --detail-link-icon: url("../../img/icon/arrow-rightTop-black.png");
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    padding: 8.3vw 0 8vw;
+
+    background: var(--detail-bg);
+    color: var(--detail-white);
+
+    font-family: var(--mainEng-font, "Unbounded"), sans-serif;
+}
+
+.bighit-page .detail-content {
+    width: 79.2vw;
+
+    margin-left: 3.25vw;
+}
+
+.bighit-page .detail-category {
+    margin: 0 0 4.8vw;
+
+    color: var(--detail-bg);
+
+    font-size: 2.65vw;
+    font-weight: 500;
+    line-height: 1.1;
+
+    -webkit-text-stroke: 0;
+
+    text-shadow:
+        1px 0 var(--detail-pink),
+        -1px 0 var(--detail-pink),
+        0 1px var(--detail-pink),
+        0 -1px var(--detail-pink),
+        0.7px 0.7px var(--detail-pink),
+        -0.7px 0.7px var(--detail-pink),
+        0.7px -0.7px var(--detail-pink),
+        -0.7px -0.7px var(--detail-pink);
+}
+
+.bighit-page .detail-name {
+    margin: 0 0 1.4vw;
+
+    color: var(--detail-pink);
+
+    font-size: 2.15vw;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+/* Main Mockup */
+
+.bighit-page .bighit-main-image {
+    width: 100%;
+}
+
+.bighit-page .bighit-main-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+/* Website Link */
+
+.bighit-page .bighit-site-link {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.5vw;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 3.4vw;
+
+    margin-top: 1.3vw;
+    padding: 0.6vw;
+
+    border: 1px solid var(--detail-pink);
+    border-radius: 0.4vw;
+
+    background: var(--detail-bg);
+    color: var(--detail-white);
+
+    font-size: 1.45vw;
+    font-weight: 600;
+    line-height: 1.3;
+
+    text-decoration: none;
+    text-align: center;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Website Link Icon */
+
+.bighit-page .bighit-site-link > span {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 1.2vw;
+    aspect-ratio: 1;
+
+    font-size: 0;
+
+    background-color: currentColor;
+
+    -webkit-mask: var(--detail-link-icon) center / contain no-repeat;
+
+    mask: var(--detail-link-icon) center / contain no-repeat;
+}
+
+.bighit-page .bighit-site-link:hover,
+.bighit-page .bighit-site-link:focus-visible {
+    background: var(--detail-pink);
+
+    color: var(--detail-bg);
+}
+
+.bighit-page .bighit-site-link:focus-visible {
+    outline: 2px solid var(--detail-pink);
+
+    outline-offset: 4px;
+}
+
+.bighit-page .bighit-site-link--bottom {
+    min-height: 4.1vw;
+
+    margin-top: 3.3vw;
+}
+
+/* Project Introduction */
+
+.bighit-page .bighit-intro {
+    margin: 2vw 0 2.8vw;
+}
+
+.bighit-page .bighit-intro h3 {
+    margin: 0;
+
+    color: var(--detail-pink);
+
+    font-size: 1.95vw;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.bighit-page .bighit-intro p {
+    margin: 0.2vw 0 0;
+
+    color: var(--detail-pink);
+
+    font-size: 1.55vw;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+/* Project Tags */
+
+.bighit-page .bighit-tags {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 1vw;
+
+    margin: 2.8vw 0 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.bighit-page .bighit-tags li {
+    padding: 0.22vw 1.6vw;
+
+    border: 1px solid var(--detail-pink);
+    border-radius: 999px;
+
+    font-size: 1vw;
+    font-weight: 400;
+    line-height: 1;
+
+    white-space: nowrap;
+}
+
+/* Design Concept */
+
+.bighit-page .bighit-concept {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 39.1vw)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 9.1vw;
+}
+
+.bighit-page .bighit-concept__image img,
+.bighit-page .bighit-color__image img,
+.bighit-page .bighit-typography__image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+.bighit-page .bighit-concept__text {
+    min-width: 0;
+}
+
+.bighit-page .bighit-heading {
+    margin: 0;
+
+    color: var(--detail-pink);
+
+    font-size: 1.9vw;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.bighit-page .bighit-concept__subtitle {
+    margin: 0.1vw 0 0;
+
+    color: var(--detail-pink);
+
+    font-size: 1.3vw;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.bighit-page .bighit-description {
+    margin: 1.5vw 0 1.7vw;
+
+    font-family: var(--mainKor-font, "Pretendard"), sans-serif;
+
+    font-size: 1vw;
+    font-weight: 400;
+    line-height: 1.4;
+
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+/* Design Essence */
+
+.bighit-page .bighit-essence {
+    display: grid;
+
+    gap: 0.5vw;
+
+    margin: 1vw 0 0;
+    padding: 0;
+}
+
+.bighit-page .bighit-essence dt,
+.bighit-page .bighit-specs dt {
+    margin: 0;
+
+    color: var(--detail-pink);
+
+    font-size: 1.3vw;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.bighit-page .bighit-essence dd,
+.bighit-page .bighit-specs dd {
+    margin: 0.12vw 0 0;
+
+    line-height: 1.3;
+}
+
+.bighit-page .bighit-essence dd,
+.bighit-page .bighit-role-kr {
+    font-family: var(--mainKor-font, "Pretendard"), sans-serif;
+
+    font-size: 0.95vw;
+    font-weight: 400;
+
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+/* Period & Role */
+
+.bighit-page .bighit-specs {
+    display: grid;
+
+    gap: 0.65vw;
+
+    margin: 1.4vw 0 0;
+    padding: 1.4vw 0 0;
+
+    border-top: 1px solid var(--detail-sample);
+
+    font-size: 1.05vw;
+}
+
+/* Color Palette */
+
+.bighit-page .bighit-color {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 33.7vw)
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 3vw;
+
+    margin-top: 2.2vw;
+}
+
+.bighit-page .bighit-color__info {
+    min-width: 0;
+}
+
+.bighit-page .bighit-color__image {
+    padding-top: 1.5vw;
+}
+
+.bighit-page .bighit-palette {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    column-gap: 0.8vw;
+    row-gap: 2.8vw;
+
+    margin: 0.65vw 0 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.bighit-page .bighit-palette li {
+    min-width: 0;
+
+    font-size: 0.95vw;
+    font-weight: 500;
+    line-height: 1.2;
+
+    text-align: center;
+}
+
+.bighit-page .bighit-palette li span {
+    display: block;
+}
+
+.bighit-page .bighit-palette li span:last-child {
+    font-size: 0.94em;
+}
+
+.bighit-page .bighit-swatch {
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 5.3vw;
+
+    margin-bottom: 0.65vw;
+
+    border: 1px solid #ffffff35;
+    border-radius: 0.6vw;
+
+    background: var(--swatch);
+}
+
+/* Typography */
+
+.bighit-page .bighit-typography {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 34vw)
+        minmax(0, 1fr);
+
+    align-items: stretch;
+
+    gap: 11vw;
+
+    margin-top: 2.4vw;
+}
+
+.bighit-page .bighit-typography__image {
+    align-self: center;
+}
+
+.bighit-page .bighit-typography__info {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+.bighit-page .bighit-typography__info > .bighit-heading {
+    text-align: right;
+
+    margin-bottom: 0.8vw;
+}
+
+.bighit-page .bighit-font-list {
+    display: flex;
+
+    flex: 1;
+
+    flex-direction: column;
+    justify-content: space-between;
+
+    gap: 1vw;
+}
+
+.bighit-page .bighit-font-row {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1vw;
+}
+
+.bighit-page .bighit-font-row h4 {
+    margin: 0 0 0.7vw;
+
+    color: var(--detail-white);
+
+    font-size: 1.75vw;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.bighit-page .bighit-font-sample {
+    margin: 0;
+
+    color: var(--detail-sample);
+
+    font-size: 1.35vw;
+    font-weight: 500;
+    line-height: 1.55;
+}
+
+.bighit-page .bighit-font-letter {
+    flex-shrink: 0;
+
+    color: var(--detail-white);
+
+    font-size: 5.6vw;
+    font-weight: 600;
+    line-height: 1;
+
+    white-space: nowrap;
+}
+
+/* Teko */
+
+.bighit-page .bighit-font-row--teko {
+    font-family: var(--bighit-font, "Teko"), sans-serif;
+}
+
+/* Pretendard */
+
+.bighit-page .bighit-font-row--pretendard {
+    font-family: var(--mainKor-font, "Pretendard"), sans-serif;
+}
+
+.bighit-page .bighit-font-row--pretendard .bighit-font-sample {
+    font-size: 1vw;
+}
+
+.bighit-page .bighit-font-row--pretendard .bighit-font-letter {
+    font-size: 4.3vw;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    .bighit-page {
+        padding: 100px 5vw 40px;
+    }
+
+    .bighit-page .detail-content {
+        width: 100%;
+
+        margin-left: 0;
+    }
+
+    .bighit-page .detail-category {
+        font-size: 28px;
+
+        margin-bottom: 28px;
+    }
+
+    .bighit-page .detail-name {
+        font-size: 24px;
+
+        margin-bottom: 14px;
+    }
+
+    .bighit-page .bighit-site-link {
+        min-height: 40px;
+
+        margin-top: 12px;
+        padding: 8px;
+
+        gap: 6px;
+
+        border-radius: 4px;
+
+        font-size: 11px;
+    }
+
+    .bighit-page .bighit-site-link > span {
+        width: 12px;
+    }
+
+    .bighit-page .bighit-intro {
+        margin: 24px 0;
+    }
+
+    .bighit-page .bighit-intro h3 {
+        font-size: 21px;
+    }
+
+    .bighit-page .bighit-intro p {
+        font-size: 14px;
+
+        margin-top: 5px;
+    }
+
+    .bighit-page .bighit-tags {
+        justify-content: flex-start;
+
+        gap: 8px;
+
+        margin-top: 18px;
+    }
+
+    .bighit-page .bighit-tags li {
+        padding: 5px 10px;
+
+        font-size: 10px;
+    }
+
+    .bighit-page .bighit-concept,
+    .bighit-page .bighit-color,
+    .bighit-page .bighit-typography {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+
+        margin-top: 24px;
+    }
+
+    .bighit-page .bighit-heading {
+        font-size: 20px;
+    }
+
+    .bighit-page .bighit-concept__subtitle,
+    .bighit-page .bighit-essence dt,
+    .bighit-page .bighit-specs dt {
+        font-size: 15px;
+    }
+
+    .bighit-page .bighit-description {
+        margin: 14px 0 20px;
+    }
+
+    .bighit-page .bighit-description,
+    .bighit-page .bighit-essence dd,
+    .bighit-page .bighit-specs dd {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .bighit-page .bighit-essence {
+        gap: 8px;
+
+        margin-top: 10px;
+    }
+
+    .bighit-page .bighit-specs {
+        gap: 12px;
+
+        margin-top: 16px;
+        padding-top: 16px;
+    }
+
+    .bighit-page .bighit-color__image {
+        padding-top: 0;
+    }
+
+    .bighit-page .bighit-palette {
+        margin-top: 12px;
+
+        gap: 16px 8px;
+    }
+
+    .bighit-page .bighit-palette li {
+        font-size: 10px;
+    }
+
+    .bighit-page .bighit-swatch {
+        height: 44px;
+
+        margin-bottom: 8px;
+
+        border-radius: 5px;
+    }
+
+    .bighit-page .bighit-typography__info > .bighit-heading {
+        text-align: left;
+
+        margin-bottom: 12px;
+    }
+
+    .bighit-page .bighit-font-list {
+        gap: 22px;
+    }
+
+    .bighit-page .bighit-font-row {
+        gap: 10px;
+    }
+
+    .bighit-page .bighit-font-row h4 {
+        font-size: 18px;
+
+        margin-bottom: 6px;
+    }
+
+    .bighit-page .bighit-font-sample {
+        font-size: 13px;
+    }
+
+    .bighit-page .bighit-font-row--pretendard .bighit-font-sample {
+        font-size: 11px;
+    }
+
+    .bighit-page .bighit-font-letter {
+        font-size: clamp(28px, 10vw, 60px);
+    }
+
+    .bighit-page .bighit-font-row--pretendard .bighit-font-letter {
+        font-size: clamp(24px, 7vw, 46px);
+    }
+
+    .bighit-page .bighit-site-link--bottom {
+        margin-top: 32px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .bighit-page .bighit-site-link {
+        transition: none;
+    }
+}

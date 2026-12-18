@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>YUJOA — PORTFOLIO (2026)</title>
+
+        <link rel="stylesheet" href="../css/setting/font.css" />
+        <link rel="stylesheet" href="../css/setting/vars.css" />
+        <link rel="stylesheet" href="../css/setting/common.css" />
+        <link rel="stylesheet" href="../css/setting/reset.css" />
+
+        <link rel="stylesheet" href="../css/section/header.css" />
+        <link rel="stylesheet" href="../css/section/project.css" />
+        <link rel="stylesheet" href="../css/section/projectToggle.css" />
+        <link rel="stylesheet" href="../css/section/footer.css" />
+    </head>
+    <body>
+        <header id="header" class="site-header">
+            <a class="header-logo" href="../../index.html" aria-label="YUJOA 홈">
+                <img src="../img/logo/logoWhite.png" alt="" />
+                <span class="pixel-star" aria-hidden="true"></span>
+            </a>
+
+            <div class="header-marquee" aria-hidden="true">
+                <div class="header-marquee__track">
+                    <div class="header-marquee__group">
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                    </div>
+
+                    <div class="header-marquee__group">
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-navigation">
+                <button
+                    class="header-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="header-menu"
+                >
+                    MENU <span class="header-toggle__mark">+</span>
+                </button>
+
+                <nav class="header-menu" id="header-menu" aria-label="주 메뉴" hidden>
+                    <a class="header-menu__link" href="about.html"> ABOUT </a>
+
+                    <div class="header-menu__project">
+                        <a class="header-menu__link" href="project.html"> PROJECT </a>
+
+                        <ul class="header-menu__categories">
+                            <li>
+                                <button
+                                    class="header-menu__category"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="video-menu"
+                                >
+                                    <span>VIDEO</span>
+                                </button>
+
+                                <div class="header-submenu" id="video-menu" inert>
+                                    <a href="fwee.html">FWEE</a>
+                                    <a href="audition.html">AUCTION</a>
+                                    <a href="cellFusionC.html">Cell Fusion C</a>
+                                </div>
+                            </li>
+
+                            <li>
+                                <button
+                                    class="header-menu__category"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="design-menu"
+                                >
+                                    <span>DESIGN</span>
+                                </button>
+
+                                <div class="header-submenu" id="design-menu" inert>
+                                    <a href="hince.html">hince</a>
+                                    <a href="dasique.html">dasique</a>
+                                </div>
+                            </li>
+
+                            <li>
+                                <button
+                                    class="header-menu__category"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="web-menu"
+                                >
+                                    <span>WEB</span>
+                                </button>
+
+                                <div class="header-submenu" id="web-menu" inert>
+                                    <a href="bighit.html">BIGHIT</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a class="header-menu__link" href="contact.html"> CONTACT </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- PROJECT PAGE -->
+
+        <main
+            class="project-page"
+            id="main"
+            data-initial-project="bighit"
+            data-auto-interval="5000"
+        >
+            <section class="project-stage" aria-labelledby="project-title">
+                <h1 class="project-title" id="project-title">PROJECT</h1>
+
+                <!-- 3D PROJECT ORBIT -->
+
+                <div class="project-orbit" aria-hidden="true">
+                    <div class="project-orbit__perspective">
+                        <div class="project-orbit__tilt">
+                            <div class="project-orbit__ring" id="project-orbit-ring"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT LIST -->
+
+                <ul class="project-list" aria-label="프로젝트 목록">
+                    <!-- FWEE -->
+
+                    <li class="project-row" id="fwee" data-project="fwee" data-category="video">
+                        <button class="project-row__name" type="button" data-project-select="fwee">
+                            <span class="project-row__mark" aria-hidden="true">
+                                <img src="../img/logo/logoPink.png" alt="" />
+                            </span>
+
+                            <span>FWEE</span>
+                        </button>
+
+                        <button
+                            class="project-row__type"
+                            type="button"
+                            data-project-select="fwee"
+                            aria-label="FWEE VIDEO"
+                        >
+                            <span>VIDEO</span>
+                            <img src="../img/icon/video-gray.png" alt="" />
+                        </button>
+                    </li>
+
+                    <!-- AUDITION -->
+
+                    <li
+                        class="project-row"
+                        id="audition"
+                        data-project="audition"
+                        data-category="video"
+                    >
+                        <button
+                            class="project-row__name"
+                            type="button"
+                            data-project-select="audition"
+                        >
+                            <span class="project-row__mark" aria-hidden="true">
+                                <img src="../img/logo/logoPink.png" alt="" />
+                            </span>
+
+                            <span>AUDITION</span>
+                        </button>
+
+                        <button
+                            class="project-row__type"
+                            type="button"
+                            data-project-select="audition"
+                            aria-label="AUDITION VIDEO"
+                        >
+                            <span>VIDEO</span>
+                            <img src="../img/icon/video-gray.png" alt="" />
+                        </button>
+                    </li>
+
+                    <!-- CELL FUSION C -->
+
+                    <li
+                        class="project-row"
+                        id="cell-fusion-c"
+                        data-project="cell-fusion-c"
+                        data-category="video"
+                    >
+                        <button
+                            class="project-row__name"
+                            type="button"
+                            data-project-select="cell-fusion-c"
+                        >
+                            <span class="project-row__mark" aria-hidden="true">
+                                <img src="../img/logo/logoPink.png" alt="" />
+                            </span>
+
+                            <span>Cell Fusion C</span>
+                        </button>
+
+                        <button
+                            class="project-row__type"
+                            type="button"
+                            data-project-select="cell-fusion-c"
+                            aria-label="Cell Fusion C VIDEO"
+                        >
+                            <span>VIDEO</span>
+                            <img src="../img/icon/video-gray.png" alt="" />
+                        </button>
+                    </li>
+
+                    <!-- HINCE -->
+
+                    <li class="project-row" id="hince" data-project="hince" data-category="design">
+                        <button class="project-row__name" type="button" data-project-select="hince">
+                            <span class="project-row__mark" aria-hidden="true">
+                                <img src="../img/logo/logoPink.png" alt="" />
+                            </span>
+
+                            <span>hince</span>
+                        </button>
+
+                        <button
+                            class="project-row__type"
+                            type="button"
+                            data-project-select="hince"
+                            aria-label="hince DESIGN"
+                        >
+                            <span>DESIGN</span>
+                            <img src="../img/icon/arrow-leftDown-gray.png" alt="" />
+                        </button>
+                    </li>
+
+                    <!-- DASIQUE -->
+
+                    <li
+                        class="project-row"
+                        id="dasique"
+                        data-project="dasique"
+                        data-category="design"
+                    >
+                        <button
+                            class="project-row__name"
+                            type="button"
+                            data-project-select="dasique"
+                        >
+                            <span class="project-row__mark" aria-hidden="true">
+                                <img src="../img/logo/logoPink.png" alt="" />
+                            </span>
+
+                            <span>dasique</span>
+                        </button>
+
+                        <button
+                            class="project-row__type"
+                            type="button"
+                            data-project-select="dasique"
+                            aria-label="dasique DESIGN"
+                        >
+                            <span>DESIGN</span>
+                            <img src="../img/icon/arrow-leftDown-gray.png" alt="" />
+                        </button>
+                    </li>
+
+                    <!-- BIGHIT -->
+
+                    <li class="project-row" id="bighit" data-project="bighit" data-category="web">
+                        <button
+                            class="project-row__name"
+                            type="button"
+                            data-project-select="bighit"
+                        >
+                            <span class="project-row__mark" aria-hidden="true">
+                                <img src="../img/logo/logoPink.png" alt="" />
+                            </span>
+
+                            <span>BIGHIT</span>
+                        </button>
+
+                        <button
+                            class="project-row__type"
+                            type="button"
+                            data-project-select="bighit"
+                            aria-label="BIGHIT WEB"
+                        >
+                            <span>WEB</span>
+                            <img src="../img/icon/arrow-leftDown-gray.png" alt="" />
+                        </button>
+                    </li>
+                </ul>
+
+                <p class="project-sr-only" id="project-status" aria-live="polite"></p>
+
+                <!-- PROJECT TOGGLE -->
+
+                <nav class="project-toggle" aria-label="프로젝트 카테고리">
+                    <!-- ALL -->
+
+                    <div class="project-toggle__item" data-toggle-item="all">
+                        <button
+                            class="project-toggle__button is-active"
+                            type="button"
+                            data-filter="all"
+                            aria-pressed="true"
+                        >
+                            <span class="project-toggle__all-mark" aria-hidden="true">
+                                <img src="../img/icon/iconAllProject.png" alt="" />
+                            </span>
+
+                            <span class="project-toggle__label">ALL</span>
+                        </button>
+                    </div>
+
+                    <!-- VIDEO -->
+
+                    <div class="project-toggle__item" data-toggle-item="video">
+                        <button
+                            class="project-toggle__button"
+                            type="button"
+                            data-filter="video"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="project-toggle-video"
+                        >
+                            <span class="project-toggle__label">VIDEO</span>
+                        </button>
+
+                        <div
+                            class="project-toggle__popover"
+                            id="project-toggle-video"
+                            role="group"
+                            aria-label="VIDEO 프로젝트"
+                            hidden
+                        >
+                            <button type="button" data-toggle-project="fwee">FWEE</button>
+
+                            <button type="button" data-toggle-project="audition">AUDITION</button>
+
+                            <button type="button" data-toggle-project="cell-fusion-c">
+                                Cell Fusion C
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- DESIGN -->
+
+                    <div class="project-toggle__item" data-toggle-item="design">
+                        <button
+                            class="project-toggle__button"
+                            type="button"
+                            data-filter="design"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="project-toggle-design"
+                        >
+                            <span class="project-toggle__label">DESIGN</span>
+                        </button>
+
+                        <div
+                            class="project-toggle__popover"
+                            id="project-toggle-design"
+                            role="group"
+                            aria-label="DESIGN 프로젝트"
+                            hidden
+                        >
+                            <button type="button" data-toggle-project="hince">hince</button>
+
+                            <button type="button" data-toggle-project="dasique">dasique</button>
+                        </div>
+                    </div>
+
+                    <!-- WEB -->
+
+                    <div class="project-toggle__item" data-toggle-item="web">
+                        <button
+                            class="project-toggle__button"
+                            type="button"
+                            data-filter="web"
+                            aria-pressed="false"
+                            aria-expanded="false"
+                            aria-controls="project-toggle-web"
+                        >
+                            <span class="project-toggle__label">WEB</span>
+                        </button>
+
+                        <div
+                            class="project-toggle__popover"
+                            id="project-toggle-web"
+                            role="group"
+                            aria-label="WEB 프로젝트"
+                            hidden
+                        >
+                            <button type="button" data-toggle-project="bighit">BIGHIT</button>
+                        </div>
+                    </div>
+                </nav>
+            </section>
+
+            <!-- VIDEO MODAL -->
+
+            <dialog
+                class="project-video"
+                id="project-video-dialog"
+                aria-labelledby="project-video-title"
+            >
+                <div class="project-video__head">
+                    <h2 id="project-video-title"></h2>
+
+                    <button class="project-video__close" type="button" aria-label="영상 닫기">
+                        ×
+                    </button>
+                </div>
+
+                <video controls playsinline preload="metadata"></video>
+            </dialog>
+        </main>
+
+        <!-- FOOTER -->
+        <footer id="footer" class="site-footer">
+            <div class="footer-top">
+                <div class="footer-group">
+                    <h2>MENU</h2>
+
+                    <nav class="footer-links">
+                        <a href="about.html">
+                            ABOUT
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+
+                        <a href="project.html">
+                            PROJECT
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+
+                        <a href="contact.html">
+                            CONTACT
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="footer-group footer-group--contact">
+                    <h2>CONTACT</h2>
+
+                    <nav class="footer-links">
+                        <a href="contact.html#email">
+                            E-MAIL
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+
+                        <a href="contact.html#phone">
+                            PHONE
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <a href="../../index.html" class="footer-wordmark">YUJOA</a>
+
+            <div class="footer-bottom">
+                <span>© 2026 YuJoa. Designed &amp; built by YuJoa.</span>
+                <span>DESIGN &amp; PUBLISHING</span>
+            </div>
+            <a href="#" class="footer__back-to-top" aria-label="맨 위로 이동">
+                <img src="../img/icon/arrow-top.png" alt="" />
+            </a>
+        </footer>
+
+        <!-- SCRIPT -->
+        <script src="../js/header.js"></script>
+        <script src="../js/project.js"></script>
+        <script src="../js/projectToggle.js"></script>
+    </body>
+</html>

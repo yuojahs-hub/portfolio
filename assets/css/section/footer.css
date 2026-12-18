@@ -1,0 +1,230 @@
+/* FOOTER */
+
+#footer {
+    position: relative;
+    background-color: var(--mainBg);
+}
+
+.site-footer {
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    gap: clamp(22px, 2.4vw, 44px);
+
+    padding: clamp(22px, 2.1vw, 38px) 2.5vw 16px;
+
+    border-top: 1px solid var(--pointColor, #f1a9d0);
+
+    background: var(--mainBg, #121212);
+    color: var(--mainColor, #fff);
+}
+
+/* FOOTER TOP */
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 30px;
+}
+
+.footer-group {
+    display: flex;
+    align-items: flex-start;
+
+    gap: clamp(22px, 3vw, 50px);
+}
+
+.footer-group h2 {
+    margin: 0;
+
+    font:
+        750 clamp(14px, 1.8vw, 27px)/1.1 var(--mainEng-font, "Unbounded"),
+        sans-serif;
+
+    letter-spacing: -0.06em;
+
+    color: var(--mainBg, #121212);
+
+    --heading-outline: color-mix(in srgb, var(--pointColor, #f1a9d0) 65%, #fff);
+
+    text-shadow:
+        1px 0 var(--heading-outline),
+        -1px 0 var(--heading-outline),
+        0 1px var(--heading-outline),
+        0 -1px var(--heading-outline);
+}
+
+/* FOOTER LINKS */
+
+.footer-links {
+    display: grid;
+
+    min-width: clamp(120px, 11vw, 180px);
+
+    gap: clamp(10px, 0.9vw, 16px);
+
+    padding-top: 1.5vw;
+}
+
+.footer-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    font:
+        400 clamp(11px, 1.08vw, 16px)/1.5 var(--mainEng-font, "Unbounded"),
+        sans-serif;
+
+    text-decoration: none;
+
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--pointColor, #f1a9d0);
+}
+
+.footer-links a > span {
+    font-size: 0.85em;
+}
+
+.link-arrow {
+    display: block;
+
+    width: 0.8vw;
+    aspect-ratio: 1;
+
+    background: url("../../img/icon/arrow-rightTop-gray.png") no-repeat center / contain;
+}
+
+a:hover .link-arrow {
+    background-image: url("../../img/icon/arrow-rightTop-pink.png");
+}
+
+/* FOOTER WORDMARK */
+
+.footer-wordmark {
+    display: block;
+
+    width: fit-content;
+
+    transform: scaleX(var(--wordmark-x, 1));
+    transform-origin: left center;
+
+    white-space: nowrap;
+
+    margin-left: -0.55vw;
+
+    color: var(--mainBg, #121212);
+
+    -webkit-text-stroke: clamp(3.2px, 0.46vw, 8px) var(--pointColor, #f1a9d0);
+
+    paint-order: stroke fill;
+
+    font:
+        800 clamp(70px, 16vw, 270px)/0.92 var(--mainEng-font, "Unbounded"),
+        sans-serif;
+
+    letter-spacing: -0.053em;
+    text-decoration: none;
+
+    transition: -webkit-text-stroke-color 0.3s ease;
+}
+
+.footer-wordmark:hover {
+    -webkit-text-stroke-color: var(--pointColor2, #ffcce8);
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    font:
+        400 clamp(9px, 0.95vw, 14px)/1.5 var(--mainEng-font, "Unbounded"),
+        sans-serif;
+
+    letter-spacing: -0.02em;
+}
+
+/* BACK TO TOP */
+
+.footer__back-to-top {
+    position: fixed;
+    z-index: 1000;
+
+    right: clamp(16px, 3.2vw, 64px);
+    bottom: calc(clamp(16px, 2.5vw, 48px) + env(safe-area-inset-bottom, 0px));
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    width: clamp(44px, 3.1vw, 64px);
+    aspect-ratio: 1;
+
+    border: 1px solid #ffe4f3;
+    border-radius: 50%;
+
+    transition: border-color 0.3s ease-in-out;
+}
+
+.footer__back-to-top::after {
+    content: "";
+
+    position: absolute;
+    inset: -1px;
+
+    border: clamp(2px, 0.15vw, 3px) solid #ffa3cf;
+    border-radius: inherit;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease-in-out;
+}
+
+.footer__back-to-top:hover {
+    border-color: #ffa3cf;
+}
+
+.footer__back-to-top:hover::after {
+    opacity: 1;
+}
+
+.footer__back-to-top img {
+    display: block;
+
+    width: clamp(14px, 0.9vw, 19px);
+    height: auto;
+}
+
+/* FOCUS STATE */
+
+.footer__back-to-top:focus-visible {
+    outline: 2px solid #ffa3cf;
+    outline-offset: 4px;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .footer__back-to-top,
+    .footer__back-to-top::after,
+    .footer-wordmark,
+    .footer-links a {
+        transition: none;
+    }
+}

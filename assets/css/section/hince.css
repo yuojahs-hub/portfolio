@@ -1,0 +1,735 @@
+/* Detail Page */
+#main {
+    padding-bottom: 15.625vw;
+}
+
+.hince-page {
+    --detail-bg: #121212;
+    --detail-pink: #ffa3cf;
+    --detail-white: #f6f6f6;
+    --detail-gutter: 3.25vw;
+    --detail-view-icon: url("../../img/icon/playBotton-black.png");
+
+    position: relative;
+
+    box-sizing: border-box;
+
+    padding: 8.3vw 0 4vw;
+
+    background: var(--detail-bg);
+    color: var(--detail-white);
+
+    font-family: var(--mainEng-font, "Unbounded"), sans-serif;
+}
+
+.hince-page .detail-content {
+    width: 79.2vw;
+
+    margin-left: var(--detail-gutter);
+}
+
+.hince-page .detail-category {
+    margin: 0 0 4.2vw;
+
+    color: var(--detail-bg);
+
+    font-size: 2.65vw;
+    font-weight: 500;
+    line-height: 1.1;
+
+    -webkit-text-stroke: 0;
+
+    text-shadow:
+        1px 0 var(--detail-pink),
+        -1px 0 var(--detail-pink),
+        0 1px var(--detail-pink),
+        0 -1px var(--detail-pink),
+        0.7px 0.7px var(--detail-pink),
+        -0.7px 0.7px var(--detail-pink),
+        0.7px -0.7px var(--detail-pink),
+        -0.7px -0.7px var(--detail-pink);
+}
+
+.hince-page .detail-name {
+    margin: 0 0 2vw;
+
+    color: var(--detail-pink);
+
+    font-size: 2.15vw;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+/* Project Layout */
+
+.hince-page .detail-hero {
+    display: grid;
+
+    grid-template-columns: minmax(0, 32.4vw) minmax(0, 36vw);
+
+    align-items: start;
+
+    gap: 7.15vw;
+}
+
+/* Swiper */
+
+.hince-page .detail-slider {
+    min-width: 0;
+
+    width: 100%;
+}
+
+.hince-page .detail-slider__viewport {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 436 / 620;
+
+    overflow: hidden;
+}
+
+.hince-page .hince-swiper {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+}
+
+.hince-page .hince-swiper .swiper-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.hince-page .hince-swiper .swiper-slide {
+    position: relative;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: #121212;
+
+    backface-visibility: hidden;
+}
+
+.hince-page .hince-swiper .swiper-slide img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.hince-swiper:not(.swiper-initialized) .swiper-slide:not(:first-child) {
+    display: none;
+}
+
+/* Swiper Navigation */
+
+.hince-page .detail-slider__controls {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 1.1vw;
+
+    margin-top: 0.8vw;
+
+    color: var(--detail-pink);
+}
+
+.hince-page .detail-slider__controls[hidden] {
+    display: none;
+}
+
+.hince-swiper__prev,
+.hince-swiper__next {
+    display: grid;
+
+    place-items: center;
+
+    width: clamp(27px, 2.1vw, 42px);
+
+    aspect-ratio: 1;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--detail-pink);
+
+    border: 1px solid transparent;
+    border-radius: 50%;
+
+    font-family: inherit;
+    font-size: clamp(15px, 1.25vw, 24px);
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.hince-swiper__prev:hover,
+.hince-swiper__next:hover,
+.hince-swiper__prev:focus-visible,
+.hince-swiper__next:focus-visible {
+    border-color: var(--detail-pink);
+}
+
+.hince-swiper__prev.swiper-button-disabled,
+.hince-swiper__next.swiper-button-disabled {
+    opacity: 0.32;
+
+    cursor: default;
+}
+
+.hince-swiper__fraction {
+    position: static;
+
+    width: auto;
+    min-width: 4.1em;
+
+    color: var(--detail-pink);
+
+    text-align: center;
+
+    font-size: clamp(10px, 0.87vw, 17px);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Project Information */
+
+.hince-page .detail-summary {
+    min-width: 0;
+
+    padding-top: 4.4vw;
+}
+
+.hince-page .detail-summary__head {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 0.7vw;
+}
+
+.hince-page .detail-summary__head > div {
+    min-width: 0;
+
+    flex: 1;
+}
+
+.hince-page .detail-title {
+    margin: 0;
+
+    color: var(--detail-pink);
+
+    font-size: 1.9vw;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+
+    white-space: nowrap;
+}
+
+.hince-page .detail-subtitle {
+    margin: 0.2vw 0 0;
+
+    color: var(--detail-pink);
+
+    font-size: 1.5vw;
+    font-weight: 400;
+    line-height: 1.25;
+
+    white-space: nowrap;
+}
+
+/* Full View Button */
+
+.hince-page .detail-full-view {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    gap: 0.35vw;
+
+    width: 10.8vw;
+    height: 4.15vw;
+
+    min-height: 42px;
+
+    padding: 0 0.6vw;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--detail-pink);
+    border-radius: 999px;
+
+    background: var(--detail-bg);
+    color: var(--detail-pink);
+
+    font-family: inherit;
+    font-size: 1.05vw;
+    font-weight: 500;
+    line-height: 1;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.hince-page .detail-full-view__icon {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 1vw;
+
+    aspect-ratio: 1;
+
+    background: currentColor;
+
+    -webkit-mask: var(--detail-view-icon) center / contain no-repeat;
+    mask: var(--detail-view-icon) center / contain no-repeat;
+}
+
+.hince-page .detail-full-view:hover,
+.hince-page .detail-full-view:focus-visible {
+    background: var(--detail-pink);
+    color: var(--detail-bg);
+}
+
+.hince-page .detail-full-view:focus-visible {
+    outline: 2px solid var(--detail-pink);
+    outline-offset: 4px;
+}
+
+/* Description */
+
+.hince-page .detail-description {
+    margin: 1.2vw 0 1.6vw;
+
+    font-family: var(--mainKor-font, "Pretendard"), sans-serif;
+    font-size: 1vw;
+    font-weight: 400;
+    line-height: 1.4;
+
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+/* Tool, Role, Typo */
+
+.hince-page .detail-specs {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 9vw)
+        minmax(0, 9vw)
+        minmax(0, 1fr);
+
+    gap: 1.8vw;
+
+    margin: 0;
+    padding: 0;
+}
+
+.hince-page .detail-specs > div {
+    min-width: 0;
+}
+
+.hince-page .detail-specs dt,
+.hince-page .detail-palette h4 {
+    margin: 0 0 0.55vw;
+
+    color: var(--detail-pink);
+
+    font-size: 1.34vw;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.hince-page .detail-specs dd {
+    margin: 0;
+
+    font-size: 1.05vw;
+    font-weight: 400;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+.hince-page .detail-typo {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.35vw;
+}
+
+.hince-page .detail-typo__row {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: 0.7vw;
+}
+
+.hince-page .detail-typo__name,
+.hince-page .detail-typo__sample {
+    display: block;
+
+    width: auto;
+    max-width: 100%;
+    max-height: 1.2em;
+
+    object-fit: contain;
+    object-position: left center;
+}
+
+.hince-page .detail-typo__row--suit {
+    font-family: "SUIT", var(--mainKor-font, "Pretendard"), sans-serif;
+
+    font-size: 1.03vw;
+}
+
+.hince-page .detail-typo__letters {
+    color: #997d8c;
+
+    font-size: 0.83em;
+}
+
+/* Color Palette */
+
+.hince-page .detail-palette {
+    margin-top: 3.1vw;
+}
+
+.hince-page .detail-palette__list {
+    display: grid;
+
+    grid-template-columns: repeat(3, 6.2vw);
+
+    gap: 1.85vw;
+
+    margin: 1.7vw 0 0;
+
+    padding: 0;
+
+    list-style: none;
+}
+
+.hince-page .detail-palette__list li {
+    min-width: 0;
+
+    text-align: center;
+
+    font-size: 0.95vw;
+    font-weight: 400;
+    line-height: 1.22;
+}
+
+.hince-page .detail-palette__list li span {
+    display: block;
+}
+
+.hince-page .detail-palette__swatch {
+    width: 100%;
+    height: 3.9vw;
+
+    margin-bottom: 0.4vw;
+
+    border-radius: 0.45vw;
+
+    background: var(--swatch);
+}
+
+/* Wall Mockup */
+
+.hince-page .detail-wall {
+    width: 100%;
+
+    margin: 2.5vw 0 0;
+}
+
+.hince-page .detail-wall img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+/* Full View Gallery */
+
+.hince-page .detail-gallery {
+    width: min(86vw, 1240px);
+
+    max-width: calc(100vw - 24px);
+    max-height: calc(100svh - 32px);
+
+    box-sizing: border-box;
+
+    margin: auto;
+    padding: 0;
+
+    overflow: auto;
+
+    border: 1px solid #ffa3cf;
+    border-radius: 10px;
+
+    background: #121212;
+    color: #ffa3cf;
+}
+
+.hince-page .detail-gallery:not([open]) {
+    display: none;
+}
+
+.hince-page .detail-gallery::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+
+    backdrop-filter: blur(7px);
+}
+
+.hince-page .detail-gallery__inner {
+    padding: 0 1.8vw 1.8vw;
+}
+
+.hince-page .detail-gallery__head {
+    position: sticky;
+
+    top: 0;
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    padding: 16px 0;
+
+    background: #121212;
+}
+
+.hince-page .detail-gallery__head h2 {
+    margin: 0;
+
+    color: #ffa3cf;
+
+    font-size: 1.3vw;
+    font-weight: 500;
+}
+
+.hince-page .detail-gallery__close {
+    padding: 0 6px;
+
+    border: 0;
+
+    background: transparent;
+    color: #ffa3cf;
+
+    font-size: 34px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.hince-page .detail-gallery__list {
+    display: grid;
+
+    justify-items: center;
+
+    gap: 24px;
+}
+
+.hince-page .detail-gallery__list img {
+    display: block;
+
+    width: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+html.hince-gallery-open {
+    overflow: hidden;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    .hince-page {
+        padding: 100px 5vw 40px;
+    }
+
+    .hince-page .detail-content {
+        width: 100%;
+
+        margin-left: 0;
+    }
+
+    .hince-page .detail-category {
+        margin-bottom: 28px;
+
+        font-size: 28px;
+    }
+
+    .hince-page .detail-name {
+        margin-bottom: 14px;
+
+        font-size: 24px;
+    }
+
+    .hince-page .detail-hero {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+    }
+
+    .hince-page .detail-slider__controls {
+        gap: 16px;
+
+        margin-top: 12px;
+    }
+
+    .hince-page .detail-summary {
+        padding-top: 0;
+    }
+
+    .hince-page .detail-summary__head {
+        gap: 10px;
+    }
+
+    .hince-page .detail-title {
+        font-size: clamp(18px, 4.9vw, 26px);
+    }
+
+    .hince-page .detail-subtitle {
+        margin-top: 6px;
+
+        font-size: clamp(13px, 3.4vw, 20px);
+    }
+
+    .hince-page .detail-full-view {
+        width: 112px;
+        height: 38px;
+
+        min-height: 38px;
+
+        gap: 5px;
+
+        font-size: 11px;
+    }
+
+    .hince-page .detail-full-view__icon {
+        width: 11px;
+    }
+
+    .hince-page .detail-description {
+        margin: 18px 0 24px;
+
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    .hince-page .detail-specs {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 0.65fr)
+            minmax(0, 1.5fr);
+
+        gap: 12px;
+    }
+
+    .hince-page .detail-specs dt,
+    .hince-page .detail-palette h4 {
+        margin-bottom: 8px;
+
+        font-size: 15px;
+    }
+
+    .hince-page .detail-specs dd {
+        font-size: 12px;
+    }
+
+    .hince-page .detail-typo {
+        gap: 5px;
+    }
+
+    .hince-page .detail-typo__row {
+        gap: 6px;
+    }
+
+    .hince-page .detail-typo__row--suit {
+        font-size: 12px;
+    }
+
+    .hince-page .detail-palette {
+        margin-top: 28px;
+    }
+
+    .hince-page .detail-palette__list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 12px;
+
+        margin-top: 12px;
+    }
+
+    .hince-page .detail-palette__list li {
+        font-size: 11px;
+    }
+
+    .hince-page .detail-palette__swatch {
+        height: 42px;
+
+        margin-bottom: 6px;
+
+        border-radius: 5px;
+    }
+
+    .hince-page .detail-wall {
+        margin-top: 32px;
+    }
+
+    .hince-page .detail-gallery__inner {
+        padding: 0 12px 12px;
+    }
+
+    .hince-page .detail-gallery__head h2 {
+        font-size: 15px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .hince-page .detail-full-view,
+    .hince-swiper__prev,
+    .hince-swiper__next {
+        transition: none;
+    }
+}

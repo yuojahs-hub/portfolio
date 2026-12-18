@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>YUJOA — PORTFOLIO (2026)</title>
+
+        <link rel="stylesheet" href="../css/setting/font.css" />
+        <link rel="stylesheet" href="../css/setting/vars.css" />
+        <link rel="stylesheet" href="../css/setting/common.css" />
+        <link rel="stylesheet" href="../css/setting/reset.css" />
+
+        <link rel="stylesheet" href="../css/section/header.css" />
+        <link rel="stylesheet" href="../css/section/contact.css" />
+        <link rel="stylesheet" href="../css/section/projectToggle.css" />
+        <link rel="stylesheet" href="../css/section/footer.css" />
+    </head>
+    <body>
+        <header id="header" class="site-header">
+            <a class="header-logo" href="../../index.html" aria-label="YUJOA 홈">
+                <img src="../img/logo/logoWhite.png" alt="" />
+                <span class="pixel-star" aria-hidden="true"></span>
+            </a>
+
+            <div class="header-marquee" aria-hidden="true">
+                <div class="header-marquee__track">
+                    <div class="header-marquee__group">
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                    </div>
+
+                    <div class="header-marquee__group">
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                        <span><b>PORTFOLIO</b> (2026)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-navigation">
+                <button
+                    class="header-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="header-menu"
+                >
+                    MENU <span class="header-toggle__mark">+</span>
+                </button>
+
+                <nav class="header-menu" id="header-menu" aria-label="주 메뉴" hidden>
+                    <a class="header-menu__link" href="about.html"> ABOUT </a>
+
+                    <div class="header-menu__project">
+                        <a class="header-menu__link" href="project.html"> PROJECT </a>
+
+                        <ul class="header-menu__categories">
+                            <li>
+                                <button
+                                    class="header-menu__category"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="video-menu"
+                                >
+                                    <span>VIDEO</span>
+                                </button>
+
+                                <div class="header-submenu" id="video-menu" inert>
+                                    <a href="fwee.html">FWEE</a>
+                                    <a href="audition.html">AUCTION</a>
+                                    <a href="cellFusionC.html">Cell Fusion C</a>
+                                </div>
+                            </li>
+
+                            <li>
+                                <button
+                                    class="header-menu__category"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="design-menu"
+                                >
+                                    <span>DESIGN</span>
+                                </button>
+
+                                <div class="header-submenu" id="design-menu" inert>
+                                    <a href="hince.html">hince</a>
+                                    <a href="dasique.html">dasique</a>
+                                </div>
+                            </li>
+
+                            <li>
+                                <button
+                                    class="header-menu__category"
+                                    type="button"
+                                    aria-expanded="false"
+                                    aria-controls="web-menu"
+                                >
+                                    <span>WEB</span>
+                                </button>
+
+                                <div class="header-submenu" id="web-menu" inert>
+                                    <a href="bighit.html">BIGHIT</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a class="header-menu__link" href="contact.html"> CONTACT </a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="contact-page" id="main">
+            <section class="contact-intro">
+                <h1>STILL<br />UNDEFINED</h1>
+                <p>The Next Possibility Starts Now</p>
+            </section>
+
+            <div class="contact-marquee contact-marquee--top" aria-hidden="true">
+                <div class="contact-marquee__track">
+                    <div class="contact-marquee__group">
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                    </div>
+                    <div class="contact-marquee__group">
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                    </div>
+                </div>
+            </div>
+
+            <section class="contact-stage">
+                <div class="contact-card">
+                    <h2 class="contact-card__title">CONTACT ME</h2>
+
+                    <div class="contact-card__content" aria-live="polite">
+                        <p class="contact-card__number" data-contact-number>01</p>
+
+                        <h3 class="contact-card__label" data-contact-label>E-MAIL</h3>
+
+                        <button
+                            class="contact-card__value"
+                            type="button"
+                            data-contact-action
+                            title="클릭하여 복사"
+                        >
+                            yuojahs@gmail.com
+                        </button>
+
+                        <span class="contact-card__feedback" data-contact-feedback role="status">
+                        </span>
+                    </div>
+
+                    <div class="contact-card__navigation">
+                        <button type="button" data-contact-prev aria-label="이전 연락처" disabled>
+                            <span class="contact-pixel-arrow contact-pixel-arrow--prev"></span>
+                        </button>
+
+                        <span class="contact-card__fraction" data-contact-fraction> 01 / 03 </span>
+
+                        <button type="button" data-contact-next aria-label="다음 연락처">
+                            <span class="contact-pixel-arrow"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="contact-object" data-contact-object aria-hidden="true">
+                    <canvas class="contact-object__canvas" data-contact-canvas> </canvas>
+                </div>
+            </section>
+
+            <div class="contact-marquee contact-marquee--bottom" aria-hidden="true">
+                <div class="contact-marquee__track">
+                    <div class="contact-marquee__group">
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                    </div>
+                    <div class="contact-marquee__group">
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                        <span>CONTACT</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer id="footer" class="site-footer">
+            <div class="footer-top">
+                <div class="footer-group">
+                    <h2>MENU</h2>
+
+                    <nav class="footer-links">
+                        <a href="about.html">
+                            ABOUT
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+
+                        <a href="project.html">
+                            PROJECT
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+
+                        <a href="contact.html">
+                            CONTACT
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="footer-group footer-group--contact">
+                    <h2>CONTACT</h2>
+
+                    <nav class="footer-links">
+                        <a href="contact.html#email">
+                            E-MAIL
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+
+                        <a href="contact.html#phone">
+                            PHONE
+                            <span class="link-arrow" aria-hidden="true"></span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <a href="../../index.html" class="footer-wordmark">YUJOA</a>
+
+            <div class="footer-bottom">
+                <span>© 2026 YuJoa. Designed &amp; built by YuJoa.</span>
+                <span>DESIGN &amp; PUBLISHING</span>
+            </div>
+            <a href="#" class="footer__back-to-top" aria-label="맨 위로 이동">
+                <img src="../img/icon/arrow-top.png" alt="" />
+            </a>
+        </footer>
+
+        <!-- SCRIPT -->
+        <script src="../js/header.js"></script>
+        <script src="../js/contact.js"></script>
+        <script src="../js/projectDetail.js"></script>
+        <script src="../js/projectToggle.js"></script>
+    </body>
+</html>
