@@ -6,206 +6,198 @@
     if (!toggle) return;
 
     const PROJECT_LINKS = {
-        fwee: {
-            href: "fwee.html",
-            category: "video",
-        },
-
-        audition: {
-            href: "audition.html",
-            category: "video",
-        },
-
+        fwee: { href: "fwee.html", category: "video" },
+        audition: { href: "audition.html", category: "video" },
         "cell-fusion-c": {
             href: "cellFusionC.html",
             category: "video",
         },
-
-        hince: {
-            href: "hince.html",
-            category: "design",
-        },
-
-        dasique: {
-            href: "dasique.html",
-            category: "design",
-        },
-
-        bighit: {
-            href: "bighit.html",
-            category: "web",
-        },
+        hince: { href: "hince.html", category: "design" },
+        dasique: { href: "dasique.html", category: "design" },
+        bighit: { href: "bighit.html", category: "web" },
     };
 
-    const items = [...toggle.querySelectorAll(".project-toggle__item")];
-
     const buttons = [...toggle.querySelectorAll("[data-filter]")];
-
-    const popovers = [...toggle.querySelectorAll(".project-toggle__popover")];
-
     const projectButtons = [...toggle.querySelectorAll("[data-toggle-project]")];
 
-    const toggleStage = toggle.closest("main") || document.querySelector("main");
-
-    const siteHeader = document.querySelector(".site-header") || document.querySelector("header");
-
-    const siteFooter = document.querySelector(".site-footer") || document.querySelector("footer");
-
-    const mobile = window.matchMedia("(max-width: 760px)");
-
-    const currentPage = window.location.pathname.split("/").pop();
+    const currentPage = window.location.pathname.split("/").pop().toLowerCase();
 
     const currentProject =
         Object.keys(PROJECT_LINKS).find(
-            (id) => PROJECT_LINKS[id].href.split("/").pop() === currentPage,
-        ) || null;
+            (id) => PROJECT_LINKS[id].href.toLowerCase() === currentPage,
+        ) || (currentPage === "cell-fusion-c.html" ? "cell-fusion-c" : null);
 
     const currentCategory = currentProject ? PROJECT_LINKS[currentProject].category : "all";
 
+    const desktopHover = matchMedia("(hover: hover) and (pointer: fine)");
+
     let openedCategory = null;
-    let positionFrame = null;
-    let closeTimer = null;
-    let lastPointerType = "";
+    let hoverTimer = 0;
+    let pendingCategory = null;
 
-    /* ACTIVE CATEGORY */
+    let lastPointerX = NaN;
+    let lastPointerY = NaN;
 
-    function setCategory(category) {
-        buttons.forEach((button) => {
-            const active = button.dataset.filter === category;
+    function cancelHover() {
+        clearTimeout(hoverTimer);
 
-            button.classList.toggle("is-active", active);
-
-            button.setAttribute("aria-pressed", String(active));
-        });
-
-        toggle.dataset.activeCategory = category;
+        hoverTimer = 0;
+        pendingCategory = null;
     }
 
-    /* ACTIVE DETAIL */
+    const panels = new Map();
 
-    function markCurrentProject() {
-        projectButtons.forEach((button) => {
-            const active = button.dataset.toggleProject === currentProject;
-
-            button.classList.toggle("is-current", active);
-
-            if (active) {
-                button.setAttribute("aria-current", "page");
-            } else {
-                button.removeAttribute("aria-current");
-            }
-        });
-    }
-
-    /* CLOSE SUBMENU */
-
-    function cancelClose() {
-        clearTimeout(closeTimer);
-        closeTimer = null;
-    }
-
-    function closePopovers(restoreFocus = false) {
-        cancelClose();
-
-        const previous = openedCategory;
-
-        openedCategory = null;
-
-        popovers.forEach((popover) => {
-            popover.hidden = true;
-        });
-
-        buttons.forEach((button) => {
-            if (button.hasAttribute("aria-expanded")) {
-                button.setAttribute("aria-expanded", "false");
-            }
-        });
-
-        setCategory(currentCategory);
-
-        if (restoreFocus && previous) {
-            buttons.find((button) => button.dataset.filter === previous)?.focus();
-        }
-    }
-
-    function scheduleClose() {
-        cancelClose();
-
-        closeTimer = setTimeout(() => {
-            if (!toggle.matches(":hover") && !toggle.querySelector(":focus-visible")) {
-                closePopovers();
-            }
-        }, 180);
-    }
-
-    /* OPEN SUBMENU */
-
-    function openCategory(button) {
-        cancelClose();
-
+    /* Accordion Setup */
+    buttons.forEach((button) => {
         const category = button.dataset.filter;
-
-        if (category === "all") {
-            closePopovers();
-            setCategory("all");
-            return;
-        }
-
-        if (openedCategory === category) return;
 
         const panel = document.getElementById(button.getAttribute("aria-controls"));
 
         if (!panel || !toggle.contains(panel)) return;
 
-        closePopovers();
+        let links = panel.querySelector(".project-toggle__links");
 
-        setCategory(category);
+        if (!links) {
+            links = document.createElement("div");
 
-        openedCategory = category;
+            links.className = "project-toggle__links";
 
-        panel.hidden = false;
+            links.append(...panel.childNodes);
+            panel.append(links);
+        }
 
-        button.setAttribute("aria-expanded", "true");
-    }
+        panel.setAttribute("role", "group");
 
-    /* CATEGORY HOVER */
+        panel.setAttribute("aria-label", category.toUpperCase() + " 프로젝트");
 
-    items.forEach((item) => {
-        const button = item.querySelector("[data-filter]");
+        panel.inert = true;
+        panel.setAttribute("aria-hidden", "true");
 
-        if (!button) return;
-
-        item.addEventListener("pointerenter", (event) => {
-            if (event.pointerType !== "mouse" || mobile.matches) return;
-
-            cancelClose();
-            openCategory(button);
+        panels.set(category, {
+            panel,
+            item: button.closest(".project-toggle__item"),
         });
     });
 
-    toggle.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "mouse") {
-            cancelClose();
+    /* Current Page */
+    buttons.forEach((button) => {
+        const active = button.dataset.filter === currentCategory;
+
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+
+        if (button.dataset.filter === "all") {
+            if (active) {
+                button.setAttribute("aria-current", "page");
+            } else {
+                button.removeAttribute("aria-current");
+            }
         }
+    });
+
+    projectButtons.forEach((button) => {
+        const active = button.dataset.toggleProject === currentProject;
+
+        button.classList.toggle("is-current", active);
+
+        if (active) {
+            button.setAttribute("aria-current", "page");
+        } else {
+            button.removeAttribute("aria-current");
+        }
+    });
+
+    toggle.dataset.activeCategory = currentCategory;
+
+    /* Accordion */
+    function setOpenedCategory(category) {
+        openedCategory = panels.has(category) ? category : null;
+
+        toggle.classList.toggle("is-expanded", Boolean(openedCategory));
+
+        buttons.forEach((button) => {
+            const id = button.dataset.filter;
+            const record = panels.get(id);
+
+            if (!record) return;
+
+            const open = id === openedCategory;
+
+            button.setAttribute("aria-expanded", String(open));
+
+            record.item.classList.toggle("is-open", open);
+
+            record.panel.inert = !open;
+
+            record.panel.setAttribute("aria-hidden", String(!open));
+        });
+    }
+
+    /* Desktop Hover */
+    toggle.addEventListener("pointermove", (event) => {
+        if (!desktopHover.matches || event.pointerType !== "mouse") {
+            return;
+        }
+
+        if (event.clientX === lastPointerX && event.clientY === lastPointerY) {
+            return;
+        }
+
+        lastPointerX = event.clientX;
+        lastPointerY = event.clientY;
+
+        const button = event.target.closest("[data-filter]");
+        const category = button?.dataset.filter;
+
+        if (!category || category === "all" || category === openedCategory) {
+            cancelHover();
+            return;
+        }
+
+        if (pendingCategory === category) return;
+
+        cancelHover();
+
+        pendingCategory = category;
+
+        hoverTimer = setTimeout(() => {
+            cancelHover();
+
+            if (button.matches(":hover")) {
+                setOpenedCategory(category);
+            }
+        }, 90);
     });
 
     toggle.addEventListener("pointerleave", (event) => {
-        if (event.pointerType === "mouse") {
-            scheduleClose();
+        if (!desktopHover.matches || event.pointerType !== "mouse") {
+            return;
         }
+
+        cancelHover();
+
+        lastPointerX = NaN;
+        lastPointerY = NaN;
+
+        hoverTimer = setTimeout(() => {
+            cancelHover();
+
+            if (toggle.matches(":hover")) return;
+
+            if (document.activeElement?.closest(".project-toggle__popover")) {
+                return;
+            }
+
+            setOpenedCategory(currentProject ? currentCategory : null);
+        }, 150);
     });
 
-    /* TOGGLE CLICK */
-
+    /* Category Navigation */
     buttons.forEach((button) => {
-        button.addEventListener("pointerdown", (event) => {
-            lastPointerType = event.pointerType;
-        });
+        const category = button.dataset.filter;
 
         button.addEventListener("click", (event) => {
-            const category = button.dataset.filter;
-
-            cancelClose();
+            cancelHover();
 
             if (category === "all") {
                 window.location.href = "project.html";
@@ -213,19 +205,13 @@
             }
 
             const mouseClick =
-                !mobile.matches &&
-                event.detail > 0 &&
-                (event.pointerType || lastPointerType) === "mouse";
+                desktopHover.matches &&
+                (event.pointerType === "mouse" || (!event.pointerType && event.detail > 0));
 
             if (mouseClick) {
-                openCategory(button);
-                return;
-            }
-
-            if (openedCategory === category) {
-                closePopovers();
+                setOpenedCategory(category);
             } else {
-                openCategory(button);
+                setOpenedCategory(openedCategory === category ? null : category);
             }
         });
 
@@ -244,8 +230,7 @@
         });
     });
 
-    /* DETAIL NAVIGATION */
-
+    /* Detail Navigation */
     projectButtons.forEach((button) => {
         button.addEventListener("click", () => {
             const project = PROJECT_LINKS[button.dataset.toggleProject];
@@ -256,107 +241,111 @@
         });
     });
 
-    /* CLOSE EVENTS */
+    /* Close */
+    toggle.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !openedCategory) return;
+
+        event.stopPropagation();
+
+        cancelHover();
+
+        const previous = openedCategory;
+
+        setOpenedCategory(null);
+
+        buttons.find((button) => button.dataset.filter === previous)?.focus();
+    });
 
     document.addEventListener("click", (event) => {
-        if (!toggle.contains(event.target)) {
-            closePopovers();
+        if (toggle.contains(event.target)) return;
+
+        cancelHover();
+
+        if (desktopHover.matches && event.pointerType === "mouse") {
+            setOpenedCategory(currentProject ? currentCategory : null);
+        } else if (openedCategory) {
+            setOpenedCategory(null);
         }
     });
 
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && openedCategory) {
-            closePopovers(toggle.contains(document.activeElement));
-        }
+    /* Initialize */
+    setOpenedCategory(currentProject ? currentCategory : null);
+
+    panels.forEach(({ panel }) => {
+        panel.hidden = false;
     });
+})();
+(() => {
+    "use strict";
 
-    toggle.addEventListener("focusout", (event) => {
-        if (!toggle.contains(event.relatedTarget) && !toggle.matches(":hover")) {
-            closePopovers();
-        }
-    });
+    const toggle = document.querySelector(".project-toggle");
+    const main = document.querySelector("#main");
+    const header = document.querySelector("#header");
+    const footer = document.querySelector("#footer");
 
-    /* TOGGLE POSITION */
+    if (!toggle || !main) return;
 
-    function updateTogglePosition() {
-        if (mobile.matches) {
-            toggle.style.removeProperty("top");
-            return;
-        }
+    main.classList.add("has-project-toggle");
 
-        const viewportHeight = window.innerHeight;
-
-        const toggleHeight = toggle.offsetHeight;
-
-        const headerBottom = siteHeader ? siteHeader.getBoundingClientRect().bottom : 0;
-
-        const footerTop = siteFooter ? siteFooter.getBoundingClientRect().top : Infinity;
-
-        const stageRect = toggleStage
-            ? toggleStage.getBoundingClientRect()
-            : {
-                  top: 0,
-                  bottom: Infinity,
-              };
-
-        const gap = 24;
-
-        const minCenter = Math.max(0, headerBottom, stageRect.top) + gap + toggleHeight / 2;
-
-        const maxCenter =
-            Math.min(viewportHeight, footerTop, stageRect.bottom) - gap - toggleHeight / 2;
-
-        const center = Math.min(Math.max(viewportHeight / 2, minCenter), maxCenter);
-
-        toggle.style.top = `${center}px`;
+    if (toggle.parentElement !== main) {
+        main.append(toggle);
     }
 
-    function scheduleTogglePosition() {
-        if (positionFrame !== null) return;
+    let raf = 0;
 
-        positionFrame = requestAnimationFrame(() => {
-            positionFrame = null;
+    function updatePosition() {
+        const viewportHeight = document.documentElement.clientHeight;
 
-            updateTogglePosition();
+        const mainRect = main.getBoundingClientRect();
+        const toggleHeight = toggle.getBoundingClientRect().height;
+
+        const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+
+        const footerTop = footer ? footer.getBoundingClientRect().top : mainRect.bottom;
+
+        const gap = Math.max(12, Math.min(window.innerWidth * 0.025, 48));
+
+        const center = Math.max(
+            viewportHeight / 2,
+            Math.max(0, headerBottom, mainRect.top) + gap + toggleHeight / 2,
+        );
+
+        const toggleBottom = center + toggleHeight / 2;
+
+        const bottomBoundary = Math.min(mainRect.bottom, footerTop) - gap;
+
+        const reachedEnd = toggleBottom >= bottomBoundary;
+
+        toggle.classList.toggle("is-main-end", reachedEnd);
+
+        toggle.style.setProperty("--toggle-center-y", `${center}px`);
+
+        toggle.style.setProperty("--toggle-bottom-gap", `${mainRect.bottom - bottomBoundary}px`);
+    }
+
+    function requestUpdate() {
+        if (raf) return;
+
+        raf = requestAnimationFrame(() => {
+            raf = 0;
+            updatePosition();
         });
     }
 
-    window.addEventListener("scroll", scheduleTogglePosition, {
+    window.addEventListener("scroll", requestUpdate, {
         passive: true,
     });
 
-    window.addEventListener("resize", scheduleTogglePosition);
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("load", requestUpdate);
 
-    window.addEventListener("load", scheduleTogglePosition);
+    const observer = new ResizeObserver(requestUpdate);
 
-    mobile.addEventListener("change", () => {
-        closePopovers();
-        scheduleTogglePosition();
-    });
+    observer.observe(main);
+    observer.observe(toggle);
 
-    if ("ResizeObserver" in window) {
-        const resizeObserver = new ResizeObserver(scheduleTogglePosition);
+    if (header) observer.observe(header);
+    if (footer) observer.observe(footer);
 
-        if (toggleStage) {
-            resizeObserver.observe(toggleStage);
-        }
-
-        if (siteHeader) {
-            resizeObserver.observe(siteHeader);
-        }
-
-        if (siteFooter) {
-            resizeObserver.observe(siteFooter);
-        }
-
-        resizeObserver.observe(toggle);
-    }
-
-    /* INITIALIZE */
-
-    setCategory(currentCategory);
-
-    markCurrentProject();
-
-    updateTogglePosition();
+    updatePosition();
 })();

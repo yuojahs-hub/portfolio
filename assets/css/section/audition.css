@@ -107,7 +107,7 @@
 .detail-subtitle {
     margin: 0.25vw 0 0;
 
-    color: var(--detail-pink);
+    color: #ffcce8;
 
     font-size: clamp(13px, 1.45vw, 28px);
     font-weight: 400;

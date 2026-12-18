@@ -32,8 +32,7 @@ function initGlass() {
     camera.position.set(0, 0, 10);
     camera.lookAt(0, 0, 0);
 
-    /* 01. Asterisk geometry */
-
+    /* Asterisk Geometry */
     const shape = new THREE.Shape();
     const points = [];
 
@@ -86,8 +85,7 @@ function initGlass() {
 
     const logoWidthRatio = 0.28;
 
-    /* 02. Background texture */
-
+    /* Background Texture */
     function createBackgroundTexture() {
         const tex = new THREE.CanvasTexture(backgroundCanvas);
 
@@ -109,8 +107,6 @@ function initGlass() {
 
         if (!width || !height) return;
 
-        /* Recreate texture when canvas dimensions change */
-
         if (width !== textureWidth || height !== textureHeight) {
             const previous = texture;
 
@@ -127,8 +123,7 @@ function initGlass() {
         }
     }
 
-    /* 03. Acrylic shader */
-
+    /* Acrylic Shader */
     const material = new THREE.ShaderMaterial({
         uniforms: {
             uBackground: {
@@ -210,8 +205,7 @@ function initGlass() {
                 );
             }
 
-
-            /* Studio reflection */
+            /* Studio Reflection */
 
             vec3 studio(vec3 r) {
                 float broad = max(
@@ -246,8 +240,7 @@ function initGlass() {
                 );
             }
 
-
-            /* Ray intersection */
+            /* Ray Intersection */
 
             bool exitPrism(
                 vec3 p,
@@ -319,8 +312,7 @@ function initGlass() {
                 return best < 9999.;
             }
 
-
-            /* Background refraction */
+            /* Background Refraction */
 
             vec3 readBackground(vec3 hit, vec3 dir) {
                 vec3 viewPos =
@@ -413,8 +405,7 @@ function initGlass() {
                 return result;
             }
 
-
-            /* Clear opalescent acrylic */
+            /* Clear Opalescent Acrylic */
 
             void main() {
                 vec3 N = normalize(vNormal);
@@ -440,8 +431,7 @@ function initGlass() {
 
                 float bevel = edge * (1. - side);
 
-
-                /* Chromatic dispersion */
+                /* Chromatic Dispersion */
 
                 vec3 red = refractPrism(
                     1.484,
@@ -476,8 +466,7 @@ function initGlass() {
                     .43 + edge * .32
                 );
 
-
-                /* Pearlescent reflections */
+                /* Pearlescent Reflections */
 
                 vec3 reflectedRay = reflect(
                     vec3(0., 0., -1.),
@@ -548,8 +537,7 @@ function initGlass() {
         depthWrite: true,
     });
 
-    /* 04. Mesh */
-
+    /* Mesh */
     const glass = new THREE.Mesh(geometry, material);
 
     scene.add(glass);
@@ -560,8 +548,7 @@ function initGlass() {
 
     glass.rotation.set(baseX, baseY, baseZ);
 
-    /* 05. Interaction */
-
+    /* Interaction */
     const pointer = {
         x: 0,
         y: 0,
@@ -571,8 +558,7 @@ function initGlass() {
     let hasContext = true;
     let last = 0;
 
-    /* Responsive resize */
-
+    /* Responsive Resize */
     function resize() {
         const width = hero.clientWidth;
         const height = hero.clientHeight;
@@ -584,27 +570,23 @@ function initGlass() {
 
         camera.left = (-worldHeight * aspect) / 2;
         camera.right = (worldHeight * aspect) / 2;
+
         camera.top = worldHeight / 2;
         camera.bottom = -worldHeight / 2;
 
         camera.updateProjectionMatrix();
 
-        /* Typography alignment */
+        /* Center Alignment */
+        glass.position.set(0, 0, 0);
 
-        const centerY = height * (width <= 767 ? 0.47 : 0.46);
-
-        glass.position.y = worldHeight * (0.5 - centerY / height);
-
-        /* Responsive logo width */
-
+        /* Responsive Logo Width */
         const worldWidth = camera.right - camera.left;
 
         const scale = (worldWidth * logoWidthRatio) / modelWidth;
 
         glass.scale.setScalar(scale);
 
-        /* Responsive refraction */
-
+        /* Responsive Refraction */
         material.uniforms.uBackgroundDepth.value = -camera.position.z - 1.65 * scale;
 
         renderer.setSize(width, height, false);
@@ -616,14 +598,12 @@ function initGlass() {
 
     new ResizeObserver(resize).observe(hero);
 
-    /* Background texture synchronization */
-
+    /* Background Texture Synchronization */
     window.addEventListener("yujoa:type-ready", () => {
         refreshBackground();
     });
 
-    /* Pointer interaction */
-
+    /* Pointer Interaction */
     hero.addEventListener("pointermove", (event) => {
         if (reducedMotion.matches) return;
 
@@ -643,8 +623,7 @@ function initGlass() {
         isVisible = entry.isIntersecting;
     }).observe(hero);
 
-    /* WebGL context */
-
+    /* WebGL Context */
     canvas.addEventListener("webglcontextlost", (event) => {
         event.preventDefault();
 
@@ -663,8 +642,7 @@ function initGlass() {
         hero.dataset.webgl = "true";
     });
 
-    /* 06. Rendering */
-
+    /* Rendering */
     function draw() {
         glass.updateMatrixWorld();
 
@@ -680,8 +658,7 @@ function initGlass() {
 
     hero.dataset.webgl = "true";
 
-    /* 07. Animation */
-
+    /* Animation */
     renderer.setAnimationLoop((now) => {
         const delta = Math.min((now - last) / 1000 || 0.016, 0.1);
 

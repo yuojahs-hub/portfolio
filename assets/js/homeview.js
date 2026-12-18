@@ -53,7 +53,7 @@
         const scaleY = targetHeight / Math.max(1, ascent + descent);
 
         const totalHeight = targetHeight * 2.4;
-        const centerY = height * (width <= 767 ? 0.47 : 0.46);
+        const centerY = height * 0.5;
         const top = centerY - totalHeight / 2;
 
         /* TYPOGRAPHY COLORS */

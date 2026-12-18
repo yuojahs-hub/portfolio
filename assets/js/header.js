@@ -2,25 +2,29 @@
     "use strict";
 
     const header = document.querySelector(".site-header");
-    const menuButton = document.querySelector(".header-toggle");
-    const menu = document.querySelector(".header-menu");
-    const categories = document.querySelectorAll(".header-menu__category");
-    const submenus = document.querySelectorAll(".header-submenu");
+    const menuButton = header?.querySelector(".header-toggle");
+    const menu = header?.querySelector(".header-menu");
 
     if (!header || !menuButton || !menu) return;
 
+    const categories = [...menu.querySelectorAll(".header-menu__category")];
+    const submenus = [...menu.querySelectorAll(".header-submenu")];
+
     let openingTimer = null;
 
-    /* SUBMENU */
+    menu.setAttribute("data-lenis-prevent", "");
 
+    /* Submenu */
     function closeSubmenus() {
         categories.forEach((category) => {
             category.classList.remove("is-active");
+
             category.setAttribute("aria-expanded", "false");
         });
 
         submenus.forEach((submenu) => {
             submenu.classList.remove("is-active");
+
             submenu.inert = true;
         });
     }
@@ -28,26 +32,27 @@
     function openSubmenu(category) {
         const submenu = document.getElementById(category.getAttribute("aria-controls"));
 
-        if (!submenu || menu.hidden) return;
+        if (!submenu || !menu.contains(submenu) || menu.hidden) return;
 
         closeSubmenus();
 
         category.classList.add("is-active");
+
         category.setAttribute("aria-expanded", "true");
 
         submenu.classList.add("is-active");
+
         submenu.inert = false;
     }
 
-    /* MENU ANIMATION COMPLETE */
-
+    /* Menu Animation */
     function finishMenuAnimation() {
         clearTimeout(openingTimer);
+
         menu.classList.remove("is-opening");
     }
 
-    /* MENU OPEN & CLOSE */
-
+    /* Menu Open & Close */
     function setMenu(open, restoreFocus = false) {
         clearTimeout(openingTimer);
 
@@ -57,15 +62,17 @@
 
         menuButton.setAttribute("aria-expanded", String(open));
 
-        menu.inert = false;
+        menu.inert = !open;
         menu.hidden = !open;
 
         if (open && !reducedMotion) {
-            openingTimer = setTimeout(finishMenuAnimation, 620);
+            openingTimer = setTimeout(finishMenuAnimation, 450);
         }
 
         if (!open) {
             closeSubmenus();
+        } else {
+            menu.scrollTop = 0;
         }
 
         if (restoreFocus) {
@@ -79,67 +86,76 @@
         }
     });
 
-    /* MENU TOGGLE */
-
+    /* Menu Toggle */
     menuButton.addEventListener("click", () => {
         setMenu(menu.hidden);
     });
 
-    /* CATEGORY INTERACTION */
+    /* Category Interaction */
+    const desktopHover = window.matchMedia(
+        "(min-width: 901px) and (hover: hover) and (pointer: fine)",
+    );
 
     categories.forEach((category) => {
         category.addEventListener("pointerenter", (event) => {
-            if (event.pointerType === "mouse") {
+            if (desktopHover.matches && event.pointerType === "mouse") {
                 openSubmenu(category);
             }
         });
 
-        category.addEventListener("focus", () => {
-            openSubmenu(category);
-        });
+        category.addEventListener("click", (event) => {
+            // PC 마우스 클릭
+            if (
+                desktopHover.matches &&
+                (event.pointerType === "mouse" || (!event.pointerType && event.detail > 0))
+            ) {
+                if (category.getAttribute("aria-expanded") !== "true") {
+                    openSubmenu(category);
+                }
 
-        category.addEventListener("click", () => {
-            openSubmenu(category);
+                return;
+            }
+
+            // 모바일 클릭 및 키보드 조작
+            if (category.getAttribute("aria-expanded") === "true") {
+                closeSubmenus();
+            } else {
+                openSubmenu(category);
+            }
         });
     });
 
-    /* CLOSE SUBMENU ON OTHER MAIN LINKS */
-
+    /* Main Link Hover */
     menu.querySelectorAll(".header-menu__link").forEach((link) => {
-        if (link.closest(".header-submenu") || link.closest(".header-menu__category")) return;
-
-        link.addEventListener("pointerenter", closeSubmenus);
-        link.addEventListener("focus", closeSubmenus);
+        link.addEventListener("pointerenter", (event) => {
+            if (desktopHover.matches && event.pointerType === "mouse") {
+                closeSubmenus();
+            }
+        });
     });
 
-    /* PAGE NAVIGATION */
-
+    /* Page Navigation */
     menu.querySelectorAll("a").forEach((link) => {
-        if (link.matches(".header-menu__category")) return;
-
         link.addEventListener("click", () => {
             setMenu(false);
         });
     });
 
-    /* OUTSIDE CLICK */
-
+    /* Outside Click */
     document.addEventListener("click", (event) => {
-        if (!header.contains(event.target)) {
+        if (!header.contains(event.target) && !menu.hidden) {
             setMenu(false);
         }
     });
 
-    /* ESC KEY */
-
+    /* ESC Key */
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && !menu.hidden) {
             setMenu(false, true);
         }
     });
 
-    /* HEADER SCROLL */
-
+    /* Header Scroll */
     function updateHeader() {
         header.classList.toggle("is-scrolled", window.scrollY > 20);
     }
@@ -147,6 +163,10 @@
     window.addEventListener("scroll", updateHeader, {
         passive: true,
     });
+
+    closeSubmenus();
+
+    menu.inert = menu.hidden;
 
     updateHeader();
 })();

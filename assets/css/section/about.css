@@ -1,15 +1,12 @@
 /* ABOUT */
-
 .about {
     background: var(--mainBg, #121212);
     color: var(--mainColor, #fff);
-
     font-family: var(--mainEng-font, "Unbounded"), sans-serif;
 }
 
 .about-scroll {
     position: relative;
-
     height: 475vh;
     height: 475svh;
 }
@@ -17,13 +14,10 @@
 .about-stage {
     position: sticky;
     top: 0;
-
     height: 100vh;
     height: 100svh;
-
     overflow: hidden;
     isolation: isolate;
-
     background: var(--mainBg, #121212);
 
     --axis-size: 53vw;
@@ -31,8 +25,7 @@
     --about-kor: var(--mainKor-font, "Pretendard"), sans-serif;
 }
 
-/* CONTENT PANELS */
-
+/* Content Panels */
 .about-panels {
     position: absolute;
     z-index: 3;
@@ -49,7 +42,6 @@
     inset: 0;
 
     opacity: 0;
-
     will-change: opacity;
 }
 
@@ -65,7 +57,6 @@
     width: 88vw;
 
     transform: translateX(-50%);
-
     text-align: center;
 }
 
@@ -80,8 +71,7 @@
     line-height: 1.15;
 }
 
-/* 01 / EDUCATION */
-
+/* Education */
 .about-panel--education .about-panel__inner {
     top: 11.1%;
 }
@@ -98,13 +88,16 @@
 }
 
 .about-education {
-    margin-top: 3.45vw;
+    margin-top: 2.6vw;
 
     font-family: var(--about-kor);
     font-size: 1.4vw;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: 1.45;
 
+    color: var(--mainColor, #fff);
+
+    text-align: center;
     word-break: keep-all;
 }
 
@@ -118,24 +111,36 @@
 }
 
 .about-education .about-education__note {
-    margin-top: 0.6vw;
+    margin-top: 0.55vw;
 
-    color: #888;
-
-    font-size: 1.15vw;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
 }
 
 .about-education .about-education__academy {
-    margin-top: 1.65vw;
+    margin-top: 1.4vw;
+
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
 }
 
-/* 02 / CERTIFICATES */
+.about-education .about-education__meta {
+    margin-top: 0.2vw;
 
+    font-size: 0.8em;
+    color: #aaa;
+}
+
+/* Certificates */
 .about-certificates {
+    position: relative;
+
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
-    column-gap: 3.15vw;
+    column-gap: 10vw;
     row-gap: 1.05vw;
 
     width: 48vw;
@@ -144,8 +149,23 @@
     padding: 0;
 
     list-style: none;
-
     font-family: var(--about-kor);
+}
+
+.about-certificates::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+
+    width: 1px;
+
+    background: var(--pointColor, #ffa3cf);
+
+    transform: translateX(-50%);
+    pointer-events: none;
 }
 
 .about-certificates li {
@@ -153,7 +173,18 @@
     flex-direction: column;
     justify-content: center;
 
+    min-width: 0;
     gap: 0.25vw;
+}
+
+.about-certificates li:nth-child(odd) {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.about-certificates li:nth-child(even) {
+    align-items: flex-start;
+    text-align: left;
 }
 
 .about-certificates strong {
@@ -162,6 +193,7 @@
     line-height: 1.25;
 
     white-space: nowrap;
+    word-break: keep-all;
 }
 
 .about-certificates li > span {
@@ -171,14 +203,12 @@
     line-height: 1.25;
 }
 
-/* 03 / AWARDS */
-
+/* Awards */
 .about-awards {
     display: flex;
     flex-direction: column;
 
     gap: 2.7vw;
-
     width: max-content;
 
     margin: 5.05vw auto 0;
@@ -204,8 +234,7 @@
     font-weight: 750;
 }
 
-/* 04 / TOOLS */
-
+/* Tools */
 .about-tools {
     display: flex;
     flex-wrap: wrap;
@@ -221,12 +250,10 @@
 
 .about-tool {
     position: relative;
-
     flex: 0 0 20.6vw;
 }
 
-/* SYSTEM WINDOW FRAME */
-
+/* System Window Frame */
 .about-tool__frame {
     --tool-corners: polygon(0 13%, 5.5% 0, 94% 0, 100% 13%, 100% 87%, 94% 100%, 5.5% 100%, 0 87%);
 
@@ -239,11 +266,9 @@
     flex-direction: column;
 
     height: 8.65vw;
-
     padding: 0.4vw 0.85vw 0.65vw;
 
     clip-path: var(--tool-corners);
-
     background: #9a9a9a;
 }
 
@@ -255,7 +280,6 @@
     inset: 0.09vw;
 
     clip-path: var(--tool-corners);
-
     background: #101010;
 }
 
@@ -273,14 +297,12 @@
     pointer-events: none;
 }
 
-/* WINDOW TITLE BAR */
-
+/* Window Title Bar */
 .about-tool__frame h3 {
     display: flex;
     align-items: center;
 
     flex-shrink: 0;
-
     gap: 0.27vw;
 
     margin: 0;
@@ -318,7 +340,6 @@
     content: "";
 
     flex-shrink: 0;
-
     margin-left: auto;
 
     width: 2.3vw;
@@ -327,8 +348,7 @@
     background: repeating-linear-gradient(115deg, #ddd 0 0.2vw, transparent 0.2vw 0.32vw);
 }
 
-/* WINDOW CONTENTS */
-
+/* Window Contents */
 .about-tool__frame ul {
     display: flex;
     flex-direction: column;
@@ -343,7 +363,6 @@
     padding: 0.45vw 0.15vw 0;
 
     list-style: none;
-
     text-align: left;
 }
 
@@ -373,8 +392,7 @@
     object-fit: contain;
 }
 
-/* WINDOW CONNECTOR LINES */
-
+/* Window Connector Lines */
 .about-tool:nth-child(1)::before,
 .about-tool:nth-child(4)::before,
 .about-tool:nth-child(3)::before,
@@ -437,8 +455,7 @@
     right: -2.55vw;
 }
 
-/* ASTERISK */
-
+/* Asterisk */
 .about-axis {
     position: absolute;
     z-index: 4;
@@ -459,8 +476,7 @@
     will-change: transform;
 }
 
-/* LEFT NAVIGATION */
-
+/* Left Navigation */
 .about-index {
     position: absolute;
     z-index: 6;
@@ -480,14 +496,12 @@
     align-items: center;
 
     gap: 0.72vw;
-
     height: 1.75vw;
 
     padding: 0;
 
     color: #d0d0d0;
     background: transparent;
-
     border: none;
 
     font:
@@ -495,7 +509,6 @@
         sans-serif;
 
     white-space: nowrap;
-
     cursor: pointer;
 
     transition:
@@ -519,19 +532,16 @@
 .about-index button:hover,
 .about-index button[aria-current="true"] {
     color: var(--about-pink);
-
     font-size: 1.7vw;
 }
 
 .about-index button:hover::before,
 .about-index button[aria-current="true"]::before {
     width: 3.1vw;
-
     background: var(--about-pink);
 }
 
-/* SECTION TEXT REVEAL */
-
+/* Section Text Reveal */
 .about-panel.is-revealed
     :is(
         .about-eyebrow,
@@ -542,26 +552,22 @@
         .about-tool
     ) {
     animation: about-text-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-
     animation-delay: var(--reveal-delay, 0ms);
 }
 
 @keyframes about-text-reveal {
     from {
         opacity: 0;
-
         transform: translateY(0.8vw);
     }
 
     to {
         opacity: 1;
-
         transform: translateY(0);
     }
 }
 
-/* ACCESSIBILITY */
-
+/* Accessibility */
 .about-sr-only {
     position: absolute;
 
@@ -569,43 +575,129 @@
     height: 1px;
 
     padding: 0;
-
     overflow: hidden;
 
     clip-path: inset(50%);
-
     white-space: nowrap;
 }
 
-/* WIDE VIEWPORT */
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1400px) and (min-height: 600px) {
+    .about-eyebrow {
+        font-size: clamp(20px, 1.65vw, 24px);
+    }
 
-@media (min-aspect-ratio: 2/1) {
+    /* Education */
+    .about-foundation {
+        font-size: clamp(64px, 6.45vw, 92px);
+    }
+
+    .about-education {
+        font-size: clamp(18px, 1.4vw, 20px);
+    }
+
+    /* Certificates */
+    .about-certificates {
+        width: max(48vw, min(84vw, 660px));
+        row-gap: clamp(10px, 1.05vw, 15px);
+    }
+
+    .about-certificates strong {
+        font-size: clamp(18px, 1.52vw, 22px);
+        white-space: normal;
+        word-break: keep-all;
+    }
+
+    .about-certificates li > span {
+        font-size: clamp(13px, 1.08vw, 16px);
+    }
+
+    /* Awards */
+    .about-awards {
+        font-size: clamp(18px, 1.45vw, 21px);
+        gap: clamp(24px, 2.7vw, 38px);
+    }
+
+    .about-awards li {
+        grid-template-columns: minmax(44px, 4.1vw) auto;
+    }
+
+    /* Tools */
+    .about-tools {
+        width: max(68vw, min(88vw, 950px));
+    }
+
+    .about-tool {
+        flex-basis: calc((100% - 4.9vw) / 3);
+    }
+
+    .about-tool__frame {
+        height: clamp(100px, 8.65vw, 122px);
+    }
+
+    .about-tool__frame h3 {
+        font-size: clamp(13px, 1.05vw, 15px);
+    }
+
+    .about-tool__frame ul {
+        gap: clamp(5px, 0.38vw, 6px);
+    }
+
+    .about-tool__frame li {
+        font-size: clamp(12px, 0.9375vw, 14px);
+    }
+
+    .about-tool__icon {
+        width: clamp(16px, 1.2vw, 18px);
+        height: clamp(16px, 1.2vw, 18px);
+    }
+
+    /* Index */
+    .about-index {
+        left: 5vw;
+    }
+
+    .about-index button {
+        height: clamp(22px, 1.75vw, 28px);
+        font-size: clamp(13px, 1.05vw, 16px);
+    }
+
+    .about-index button:is(:hover, [aria-current="true"]) {
+        font-size: clamp(19px, 1.7vw, 24px);
+    }
+}
+
+/* Wide Viewport */
+@media (min-width: 769px) and (min-aspect-ratio: 2/1) {
     .about-stage {
         --axis-size: min(53vw, 99svh);
     }
 
-    .about-panel:not(.about-panel--education) .about-panel__inner {
-        top: 18%;
-    }
-
-    .about-panel--tools .about-panel__inner {
+    /* Education */
+    .about-panel--education .about-panel__inner {
         top: 10%;
     }
 
-    .about-tools {
-        row-gap: 1.2vw;
+    .about-education {
+        margin-top: min(2.2vw, 3.5svh);
 
-        margin-top: 1.4vw;
+        font-size: min(1.4vw, 2.7svh);
+        line-height: 1.35;
     }
 
-    .about-tool__frame {
-        height: 7.5vw;
+    .about-education .about-education__note {
+        margin-top: 0.4vw;
     }
 
-    .about-tool__frame ul {
-        gap: 0.28vw;
+    .about-education .about-education__academy {
+        margin-top: 0.8vw;
     }
 
+    .about-panel:not(.about-panel--education, .about-panel--tools) .about-panel__inner {
+        top: 18%;
+    }
+
+    /* Certificates */
     .about-certificates {
         row-gap: 0.65vw;
     }
@@ -617,90 +709,109 @@
     .about-certificates li > span {
         font-size: 0.9vw;
     }
+
+    /* Tools */
+    .about-panel--tools .about-panel__inner {
+        top: 10%;
+    }
+
+    .about-tools {
+        row-gap: 1.2vw;
+        margin-top: 1.4vw;
+    }
+
+    .about-tool__frame {
+        height: 7.5vw;
+    }
+
+    .about-tool__frame ul {
+        gap: 0.28vw;
+    }
 }
 
-/* MOBILE */
+/* Mobile */
+@media (max-width: 768px) {
+    .about-scroll {
+        height: 320vh;
+        height: 320svh;
+    }
 
-@media (max-width: 48em) {
     .about-stage {
         --axis-size: 82vw;
     }
 
     .about-panel__inner {
         top: 20%;
-
         width: 92vw;
     }
 
-    .about-panel--education .about-panel__inner {
-        top: 13%;
+    .about-eyebrow {
+        font-size: min(3.4vw, 20px);
     }
 
-    .about-eyebrow {
-        font-size: 3.4vw;
+    /* Education */
+    .about-panel--education .about-panel__inner {
+        top: 13%;
     }
 
     .about-foundation {
         margin-top: 2.5vw;
 
-        font-size: 9vw;
+        font-size: min(9vw, 64px);
     }
 
     .about-education {
-        margin-top: 6vw;
+        margin-top: 5vw;
 
-        font-size: 3.1vw;
+        font-size: min(3.1vw, 18px);
+    }
+
+    .about-education .about-education__meta {
+        margin-top: 0.8vw;
     }
 
     .about-education .about-education__note {
-        margin-top: 1.25vw;
-
-        font-size: 2.7vw;
+        margin-top: 1.5vw;
     }
 
     .about-education .about-education__academy {
         margin-top: 3.5vw;
     }
 
-    /* CERTIFICATES */
-
+    /* Certificates */
     .about-certificates {
         width: 91vw;
 
-        column-gap: 3vw;
+        column-gap: 5vw;
         row-gap: 3vw;
 
         margin-top: 4vw;
     }
 
     .about-certificates strong {
-        font-size: 2.7vw;
-
+        font-size: min(2.7vw, 18px);
         white-space: normal;
     }
 
     .about-certificates li > span {
-        font-size: 2.15vw;
+        font-size: min(2.15vw, 13px);
     }
 
-    /* AWARDS */
-
+    /* Awards */
     .about-awards {
         gap: 5vw;
 
         margin-top: 7vw;
 
-        font-size: 3.1vw;
+        font-size: min(3.1vw, 18px);
     }
 
     .about-awards li {
         grid-template-columns: 8vw auto;
-
         gap: 2vw;
     }
 
-    /* TOOLS */
-
+    /* Tools */
     .about-tools {
         width: 91vw;
 
@@ -722,7 +833,7 @@
     .about-tool__frame h3 {
         padding: 0.5vw 0 0.8vw;
 
-        font-size: 2.3vw;
+        font-size: min(2.3vw, 13px);
     }
 
     .about-tool__frame h3::after {
@@ -745,21 +856,20 @@
     }
 
     .about-tool__frame li {
-        font-size: 2vw;
+        font-size: min(2vw, 12px);
     }
 
     .about-tool__icon {
-        width: 2.6vw;
-        height: 2.6vw;
+        width: min(2.6vw, 16px);
+        height: min(2.6vw, 16px);
     }
 
-    .about-tool::before,
-    .about-tool::after {
+    .about-tool:nth-child(n)::before,
+    .about-tool:nth-child(n)::after {
         display: none;
     }
 
-    /* LEFT NAVIGATION */
-
+    /* Left Navigation */
     .about-index {
         left: 5vw;
         bottom: 20vh;
@@ -791,8 +901,25 @@
     }
 }
 
-/* ==================== REDUCED MOTION ==================== */
+/* Tall Mobile Screen */
+@media (max-width: 768px) and (max-aspect-ratio: 3/4) {
+    .about-panel__inner,
+    .about-panel--education .about-panel__inner {
+        top: 35%;
 
+        transform: translate(-50%, -50%);
+    }
+
+    .about-panel--tools .about-panel__inner {
+        top: 32%;
+    }
+
+    .about-index {
+        bottom: 31svh;
+    }
+}
+
+/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
     .about-index button,
     .about-index button::before {

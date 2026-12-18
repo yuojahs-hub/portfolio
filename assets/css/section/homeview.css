@@ -43,7 +43,7 @@ a:focus-visible,
 /* HERO */
 
 #main {
-    margin-bottom: 15.625vw;
+    margin-bottom: 5.625vw;
 }
 
 .hero {
@@ -581,4 +581,25 @@ a:focus-visible,
     background: var(--pointColor, #f1a9d0);
 
     box-shadow: 0 0 9px 2px color-mix(in srgb, var(--pointColor, #f1a9d0) 75%, transparent);
+}
+/* Hero Alignment */
+.hero {
+    height: 100vh;
+    height: 100svh;
+
+    --hero-title-top: 50%;
+}
+
+/* Scroll Down */
+.hero__scroll {
+    position: absolute;
+
+    right: clamp(16px, 2.5vw, 48px);
+    bottom: clamp(20px, 2.5vw, 48px);
+
+    font-size: clamp(11px, 1.1vw, 22px);
+}
+
+.hero__scroll img {
+    width: clamp(11px, 1.1vw, 22px);
 }

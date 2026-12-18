@@ -6,8 +6,7 @@
 
     if (!page || !ring) return;
 
-    /* PROJECT DATA */
-
+    /* Project Data */
     const PROJECTS = [
         {
             id: "fwee",
@@ -58,7 +57,7 @@
             ink: "#121212",
             fit: "cover",
 
-            href: "cell-fusion-c.html",
+            href: "cellFusionC.html",
         },
         {
             id: "hince",
@@ -109,8 +108,7 @@
         },
     ];
 
-    /* SETTINGS */
-
+    /* Settings */
     const PANEL_COUNT = 12;
 
     const ORBIT_TILTS = [
@@ -129,7 +127,6 @@
     const status = document.getElementById("project-status");
 
     const orbit = page.querySelector(".project-orbit");
-
     const list = page.querySelector(".project-list");
 
     if (!orbit) return;
@@ -144,8 +141,7 @@
     let autoTimer = null;
     let previousTilt = -1;
 
-    /* CREATE 3D RING */
-
+    /* Create 3D Ring */
     const faceRecords = [];
 
     for (let index = 0; index < PANEL_COUNT; index++) {
@@ -192,8 +188,7 @@
         ring.append(card);
     }
 
-    /* IMAGE PRELOAD */
-
+    /* Image Preload */
     function preload(src) {
         if (!imageCache.has(src)) {
             imageCache.set(
@@ -217,8 +212,7 @@
         return imageCache.get(src);
     }
 
-    /* IMAGE RENDER */
-
+    /* Image Render */
     async function renderProject(project) {
         const token = ++renderToken;
 
@@ -227,9 +221,7 @@
         if (token !== renderToken) return;
 
         orbit.style.setProperty("--card-bg", project.background);
-
         orbit.style.setProperty("--card-ink", project.ink);
-
         orbit.style.setProperty("--orbit-fit", project.fit || "cover");
 
         faceRecords.forEach((record) => {
@@ -246,7 +238,6 @@
             }
 
             const source = loaded[index % loaded.length];
-
             const nextIndex = 1 - record.active;
 
             const previous = layers[record.active];
@@ -255,15 +246,13 @@
             next.src = source;
 
             next.classList.add("is-visible");
-
             previous.classList.remove("is-visible");
 
             record.active = nextIndex;
         });
     }
 
-    /* ORBIT TILT */
-
+    /* Orbit Tilt */
     function changeOrbitTilt() {
         if (motion.matches) return;
 
@@ -282,16 +271,14 @@
         orbit.style.setProperty("--orbit-tilt-z", `${tilt.z}deg`);
     }
 
-    /* PROJECT HIGHLIGHT */
-
+    /* Project Highlight */
     function setHighlight(id) {
         rows.forEach((row) => {
             row.classList.toggle("is-highlighted", row.dataset.project === id);
         });
     }
 
-    /* PROJECT PREVIEW */
-
+    /* Project Preview */
     function previewProject(id, highlight = true) {
         const project = byId.get(id);
 
@@ -305,7 +292,6 @@
             page.dataset.activeProject = id;
 
             changeOrbitTilt();
-
             renderProject(project);
 
             if (status) {
@@ -314,8 +300,7 @@
         }
     }
 
-    /* OPEN DETAIL PAGE */
-
+    /* Open Detail Page */
     function openProject(id) {
         const project = byId.get(id);
 
@@ -324,8 +309,7 @@
         window.location.href = project.href;
     }
 
-    /* PROJECT HOVER & CLICK */
-
+    /* Project Hover & Click */
     rows.forEach((row) => {
         const id = row.dataset.project;
 
@@ -333,6 +317,7 @@
             if (event.pointerType !== "mouse") return;
 
             pointerInList = true;
+
             previewProject(id);
         });
 
@@ -365,8 +350,7 @@
         });
     });
 
-    /* AUTO PREVIEW */
-
+    /* Auto Preview */
     function startAutoPreview() {
         clearInterval(autoTimer);
 
@@ -377,7 +361,9 @@
         autoTimer = setInterval(() => {
             const focusInList = list?.contains(document.activeElement);
 
-            if (document.hidden || pointerInList || focusInList) return;
+            if (document.hidden || pointerInList || focusInList) {
+                return;
+            }
 
             const current = PROJECTS.findIndex((project) => project.id === selectedId);
 
@@ -389,8 +375,7 @@
 
     motion.addEventListener?.("change", startAutoPreview);
 
-    /* HASH NAVIGATION */
-
+    /* Hash Navigation */
     function readHash() {
         try {
             return decodeURIComponent(window.location.hash.slice(1));
@@ -412,8 +397,7 @@
         }
     });
 
-    /* INITIALIZE */
-
+    /* Initialize */
     const idFromHash = readHash();
 
     const initial = byId.has(idFromHash)

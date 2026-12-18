@@ -10,7 +10,6 @@
     position: relative;
 
     box-sizing: border-box;
-
     padding: 8.3vw 0 8vw;
 
     background: var(--detail-bg);
@@ -27,7 +26,6 @@
 
 .bighit-page .detail-category {
     margin: 0 0 4.8vw;
-
     color: var(--detail-bg);
 
     font-size: 2.65vw;
@@ -74,17 +72,13 @@
 
 .bighit-page .bighit-site-link {
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     gap: 0.5vw;
-
     box-sizing: border-box;
-
     width: 100%;
     min-height: 3.4vw;
-
     margin-top: 1.3vw;
     padding: 0.6vw;
 
@@ -110,16 +104,11 @@
 
 .bighit-page .bighit-site-link > span {
     display: block;
-
     flex-shrink: 0;
-
     width: 1.2vw;
     aspect-ratio: 1;
-
     font-size: 0;
-
     background-color: currentColor;
-
     -webkit-mask: var(--detail-link-icon) center / contain no-repeat;
 
     mask: var(--detail-link-icon) center / contain no-repeat;
@@ -128,13 +117,11 @@
 .bighit-page .bighit-site-link:hover,
 .bighit-page .bighit-site-link:focus-visible {
     background: var(--detail-pink);
-
     color: var(--detail-bg);
 }
 
 .bighit-page .bighit-site-link:focus-visible {
     outline: 2px solid var(--detail-pink);
-
     outline-offset: 4px;
 }
 
@@ -163,7 +150,7 @@
 .bighit-page .bighit-intro p {
     margin: 0.2vw 0 0;
 
-    color: var(--detail-pink);
+    color: #ffcce8;
 
     font-size: 1.55vw;
     font-weight: 400;
@@ -174,7 +161,6 @@
 
 .bighit-page .bighit-tags {
     display: flex;
-
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -240,7 +226,7 @@
 .bighit-page .bighit-concept__subtitle {
     margin: 0.1vw 0 0;
 
-    color: var(--detail-pink);
+    color: #ffcce8;
 
     font-size: 1.3vw;
     font-weight: 600;
@@ -275,7 +261,7 @@
 .bighit-page .bighit-specs dt {
     margin: 0;
 
-    color: var(--detail-pink);
+    color: #ffcce8;
 
     font-size: 1.3vw;
     font-weight: 600;
@@ -421,9 +407,7 @@
 
 .bighit-page .bighit-font-list {
     display: flex;
-
     flex: 1;
-
     flex-direction: column;
     justify-content: space-between;
 
@@ -432,7 +416,6 @@
 
 .bighit-page .bighit-font-row {
     display: flex;
-
     align-items: center;
     justify-content: space-between;
 
