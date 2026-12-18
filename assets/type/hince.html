@@ -24,6 +24,7 @@
         <link rel="stylesheet" href="../css/section/projectToggle.css" />
         <link rel="stylesheet" href="../css/section/footer.css" />
     </head>
+
     <body>
         <header id="header" class="site-header">
             <a class="header-logo" href="../../index.html" aria-label="YUJOA 홈">
@@ -58,10 +59,10 @@
                 </button>
 
                 <nav class="header-menu" id="header-menu" aria-label="주 메뉴" hidden>
-                    <a class="header-menu__link" href="about.html"> ABOUT </a>
+                    <a class="header-menu__link" href="about.html">ABOUT</a>
 
                     <div class="header-menu__project">
-                        <a class="header-menu__link" href="project.html"> PROJECT </a>
+                        <a class="header-menu__link" href="project.html">PROJECT</a>
 
                         <ul class="header-menu__categories">
                             <li>
@@ -114,7 +115,7 @@
                         </ul>
                     </div>
 
-                    <a class="header-menu__link" href="contact.html"> CONTACT </a>
+                    <a class="header-menu__link" href="contact.html">CONTACT</a>
                 </nav>
             </div>
         </header>
@@ -128,6 +129,7 @@
 
                     <div class="detail-hero">
                         <!-- Swiper -->
+
                         <div class="detail-slider">
                             <div class="detail-slider__viewport">
                                 <div class="swiper hince-swiper">
@@ -181,11 +183,11 @@
                         </div>
 
                         <!-- Project Information -->
+
                         <div class="detail-summary">
                             <div class="detail-summary__head">
                                 <div>
                                     <h3 class="detail-title">hince Banner-Design</h3>
-
                                     <p class="detail-subtitle">Promotion Web Banner</p>
                                 </div>
 
@@ -197,8 +199,7 @@
                                     aria-controls="detail-gallery-dialog"
                                 >
                                     <span>FULL VIEW</span>
-
-                                    <span class="detail-full-view__icon" aria-hidden="true"> </span>
+                                    <span class="detail-full-view__icon" aria-hidden="true"></span>
                                 </button>
                             </div>
 
@@ -241,7 +242,7 @@
                                         </div>
 
                                         <div class="detail-typo__row detail-typo__row--suit">
-                                            <span class="detail-typo__font"> SUIT </span>
+                                            <span class="detail-typo__font">SUIT</span>
 
                                             <span class="detail-typo__letters">
                                                 ABCDEFG<br />
@@ -253,6 +254,7 @@
                             </dl>
 
                             <!-- Color Palette -->
+
                             <section class="detail-palette">
                                 <h4>COLOR PALETTE</h4>
 
@@ -261,8 +263,7 @@
                                         <span
                                             class="detail-palette__swatch"
                                             style="--swatch: #6d594f"
-                                        >
-                                        </span>
+                                        ></span>
 
                                         <span>#6D594F</span>
                                         <span>Mocha Brown</span>
@@ -272,8 +273,7 @@
                                         <span
                                             class="detail-palette__swatch"
                                             style="--swatch: #ce5254"
-                                        >
-                                        </span>
+                                        ></span>
 
                                         <span>#CE5254</span>
                                         <span>Rose Red</span>
@@ -283,8 +283,7 @@
                                         <span
                                             class="detail-palette__swatch"
                                             style="--swatch: #dbedf9"
-                                        >
-                                        </span>
+                                        ></span>
 
                                         <span>#DBEDF9</span>
                                         <span>Ice Blue</span>
@@ -296,6 +295,7 @@
                 </section>
 
                 <!-- Wall Mockup -->
+
                 <section class="detail-wall">
                     <img
                         src="../img/mockup/img/hinceMockup.jpg"
@@ -306,6 +306,7 @@
             </div>
 
             <!-- Project Toggle -->
+
             <nav class="project-toggle" aria-label="프로젝트 카테고리">
                 <div class="project-toggle__item" data-toggle-item="all">
                     <button
@@ -335,9 +336,7 @@
 
                     <div class="project-toggle__popover" id="project-toggle-video" hidden>
                         <button type="button" data-toggle-project="fwee">FWEE</button>
-
                         <button type="button" data-toggle-project="audition">AUDITION</button>
-
                         <button type="button" data-toggle-project="cell-fusion-c">
                             Cell Fusion C
                         </button>
@@ -381,11 +380,13 @@
                 </div>
             </nav>
 
-            <!-- Full View -->
+            <!-- Full View Modal -->
+
             <dialog
                 class="detail-gallery"
                 id="detail-gallery-dialog"
                 aria-labelledby="detail-gallery-title"
+                data-lenis-prevent
             >
                 <div class="detail-gallery__inner">
                     <div class="detail-gallery__head">
@@ -425,6 +426,7 @@
         </main>
 
         <!-- FOOTER -->
+
         <footer id="footer" class="site-footer">
             <div class="footer-top">
                 <div class="footer-group">
@@ -471,6 +473,7 @@
                 <span>© 2026 YuJoa. Designed &amp; built by YuJoa.</span>
                 <span>DESIGN &amp; PUBLISHING</span>
             </div>
+
             <a href="#" class="footer__back-to-top" aria-label="맨 위로 이동">
                 <img src="../img/icon/arrow-top.png" alt="" />
             </a>
@@ -480,6 +483,7 @@
         <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
         <!-- SCRIPT -->
+
         <script src="../js/common.js"></script>
         <script src="../js/header.js"></script>
         <script src="../js/projectDetail.js"></script>

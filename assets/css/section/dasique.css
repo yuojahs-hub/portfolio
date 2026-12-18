@@ -1,4 +1,5 @@
 /* Detail Page */
+
 #main {
     padding-bottom: 15.625vw;
 }
@@ -10,9 +11,7 @@
     --detail-view-icon: url("../../img/icon/playaBotton-pink.png");
 
     position: relative;
-
     box-sizing: border-box;
-
     padding: 8.3vw 0 6vw;
 
     background: var(--detail-bg);
@@ -23,13 +22,11 @@
 
 .dasique-page .detail-content {
     width: 79vw;
-
     margin-left: 3.25vw;
 }
 
 .dasique-page .detail-category {
     margin: 0 0 4.2vw;
-
     color: var(--detail-bg);
 
     font-size: 2.65vw;
@@ -66,18 +63,13 @@
 
     width: 82.3vw;
 
-    grid-template-columns:
-        minmax(0, 32.5vw)
-        minmax(0, 42.8vw);
-
+    grid-template-columns: minmax(0, 32.5vw) minmax(0, 42.8vw);
     align-items: start;
-
     gap: 7vw;
 }
 
 .dasique-page .detail-image {
     width: 100%;
-
     aspect-ratio: 423 / 553;
 
     overflow: hidden;
@@ -96,19 +88,13 @@
 
 .dasique-page .detail-summary {
     min-width: 0;
-
     padding-top: 6.3vw;
 }
 
 .dasique-page .detail-summary__head {
     display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        9.2vw;
-
+    grid-template-columns: minmax(0, 1fr) 9.2vw;
     align-items: center;
-
     gap: 0.7vw;
 }
 
@@ -146,12 +132,10 @@
 
 .dasique-page .detail-full-view {
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     gap: 0.35vw;
-
     box-sizing: border-box;
 
     width: 100%;
@@ -170,7 +154,6 @@
     font-weight: 500;
 
     white-space: nowrap;
-
     cursor: pointer;
 
     transition:
@@ -180,11 +163,9 @@
 
 .dasique-page .detail-full-view__icon {
     display: block;
-
     flex-shrink: 0;
 
     width: 0.9vw;
-
     aspect-ratio: 1;
 
     background: currentColor;
@@ -223,9 +204,7 @@
 .dasique-page .detail-specs {
     display: grid;
 
-    grid-template-columns:
-        repeat(2, minmax(0, 11.2vw))
-        minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 11.2vw)) minmax(0, 1fr);
 
     gap: 1.8vw;
 
@@ -258,19 +237,16 @@
 
 .dasique-page .detail-typo__row--hikr {
     font-family: var(--dasique1-font), sans-serif;
-
     font-size: 1.1em;
 }
 
 .dasique-page .detail-typo__row--loving {
     font-family: var(--dasique2-font), cursive;
-
     font-size: 1.2em;
 }
 
 .dasique-page .detail-typo {
     display: flex;
-
     flex-direction: column;
 
     gap: 0.35vw;
@@ -279,14 +255,10 @@
 .dasique-page .detail-typo__row {
     display: grid;
 
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 3.4vw);
-
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3.4vw);
     align-items: center;
 
     gap: 0.7vw;
-
     min-height: 1.15vw;
 }
 
@@ -303,13 +275,11 @@
 
 .dasique-page .detail-typo__row--suit {
     font-family: "SUIT", var(--mainKor-font, "Pretendard"), sans-serif;
-
     font-size: 1.03vw;
 }
 
 .dasique-page .detail-typo__sample {
     color: #997d8c;
-
     font-size: 0.85em;
 }
 
@@ -321,13 +291,11 @@
 
 .dasique-page .detail-palette__list {
     display: grid;
-
     grid-template-columns: repeat(3, 6.2vw);
 
     gap: 1.95vw;
 
     margin: 1.7vw 0 0;
-
     padding: 0;
 
     list-style: none;
@@ -346,7 +314,6 @@
 
 .dasique-page .detail-palette__list li span:last-child {
     font-size: 0.83em;
-
     white-space: nowrap;
 }
 
@@ -357,7 +324,6 @@
     margin-bottom: 0.4vw;
 
     border-radius: 0.45vw;
-
     background: var(--swatch);
 }
 
@@ -365,7 +331,6 @@
 
 .dasique-page .detail-wall {
     width: 100%;
-
     margin-top: 2.6vw;
 }
 
@@ -380,18 +345,28 @@
 
 .dasique-page .detail-gallery {
     position: fixed;
+    inset: 0;
 
     box-sizing: border-box;
 
     width: min(86vw, 760px);
+    height: fit-content;
 
     max-width: calc(100vw - 24px);
     max-height: calc(100svh - 32px);
+    max-height: calc(100dvh - 32px);
 
     margin: auto;
     padding: 0;
 
-    overflow: auto;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+
+    scrollbar-width: thin;
+    scrollbar-color: #ffa3cf #121212;
 
     border: 1px solid var(--detail-pink);
     border-radius: 10px;
@@ -406,7 +381,6 @@
 
 .dasique-page .detail-gallery::backdrop {
     background: rgba(0, 0, 0, 0.82);
-
     backdrop-filter: blur(7px);
 }
 
@@ -421,12 +395,10 @@
     z-index: 2;
 
     display: flex;
-
     align-items: center;
     justify-content: space-between;
 
     gap: 12px;
-
     padding: 16px 0;
 
     background: var(--detail-bg);
@@ -443,8 +415,8 @@
     padding: 0 6px;
 
     border: 0;
-
     background: transparent;
+
     color: var(--detail-pink);
 
     font-size: 34px;
@@ -473,27 +445,22 @@ html.dasique-gallery-open {
 
     .dasique-page .detail-content {
         width: 100%;
-
         margin-left: 0;
     }
 
     .dasique-page .detail-category {
         margin-bottom: 28px;
-
         font-size: 28px;
     }
 
     .dasique-page .detail-name {
         margin-bottom: 14px;
-
         font-size: 24px;
     }
 
     .dasique-page .detail-hero {
         width: 100%;
-
         grid-template-columns: minmax(0, 1fr);
-
         gap: 24px;
     }
 
@@ -503,27 +470,22 @@ html.dasique-gallery-open {
 
     .dasique-page .detail-summary__head {
         grid-template-columns: minmax(0, 1fr) 106px;
-
         gap: 8px;
     }
 
     .dasique-page .detail-title {
         font-size: 18px;
-
         white-space: normal;
     }
 
     .dasique-page .detail-subtitle {
         font-size: 13px;
-
         white-space: normal;
     }
 
     .dasique-page .detail-full-view {
         height: 38px;
-
         font-size: 10px;
-
         gap: 4px;
     }
 
@@ -533,21 +495,18 @@ html.dasique-gallery-open {
 
     .dasique-page .detail-description {
         margin: 18px 0 24px;
-
         font-size: 13px;
         line-height: 1.55;
     }
 
     .dasique-page .detail-specs {
         grid-template-columns: 1fr 0.65fr 1.5fr;
-
         gap: 12px;
     }
 
     .dasique-page .detail-specs dt,
     .dasique-page .detail-palette h4 {
         font-size: 15px;
-
         margin-bottom: 8px;
     }
 
@@ -561,9 +520,7 @@ html.dasique-gallery-open {
 
     .dasique-page .detail-typo__row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-
         gap: 5px;
-
         min-height: 13px;
     }
 
@@ -581,9 +538,7 @@ html.dasique-gallery-open {
 
     .dasique-page .detail-palette__list {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-
         gap: 12px;
-
         margin-top: 12px;
     }
 
@@ -593,9 +548,7 @@ html.dasique-gallery-open {
 
     .dasique-page .detail-palette__swatch {
         height: 42px;
-
         margin-bottom: 6px;
-
         border-radius: 5px;
     }
 

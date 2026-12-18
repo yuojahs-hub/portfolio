@@ -1,4 +1,5 @@
 /* Detail Page */
+
 #main {
     padding-bottom: 15.625vw;
 }
@@ -11,7 +12,6 @@
     --detail-view-icon: url("../../img/icon/playBotton-black.png");
 
     position: relative;
-
     box-sizing: border-box;
 
     padding: 8.3vw 0 4vw;
@@ -24,13 +24,11 @@
 
 .hince-page .detail-content {
     width: 79.2vw;
-
     margin-left: var(--detail-gutter);
 }
 
 .hince-page .detail-category {
     margin: 0 0 4.2vw;
-
     color: var(--detail-bg);
 
     font-size: 2.65vw;
@@ -66,7 +64,6 @@
     display: grid;
 
     grid-template-columns: minmax(0, 32.4vw) minmax(0, 36vw);
-
     align-items: start;
 
     gap: 7.15vw;
@@ -76,7 +73,6 @@
 
 .hince-page .detail-slider {
     min-width: 0;
-
     width: 100%;
 }
 
@@ -84,7 +80,6 @@
     position: relative;
 
     width: 100%;
-
     aspect-ratio: 436 / 620;
 
     overflow: hidden;
@@ -137,12 +132,10 @@
 
 .hince-page .detail-slider__controls {
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     gap: 1.1vw;
-
     margin-top: 0.8vw;
 
     color: var(--detail-pink);
@@ -155,11 +148,9 @@
 .hince-swiper__prev,
 .hince-swiper__next {
     display: grid;
-
     place-items: center;
 
     width: clamp(27px, 2.1vw, 42px);
-
     aspect-ratio: 1;
 
     padding: 0;
@@ -191,7 +182,6 @@
 .hince-swiper__prev.swiper-button-disabled,
 .hince-swiper__next.swiper-button-disabled {
     opacity: 0.32;
-
     cursor: default;
 }
 
@@ -204,7 +194,6 @@
     color: var(--detail-pink);
 
     text-align: center;
-
     font-size: clamp(10px, 0.87vw, 17px);
     font-variant-numeric: tabular-nums;
 }
@@ -213,13 +202,11 @@
 
 .hince-page .detail-summary {
     min-width: 0;
-
     padding-top: 4.4vw;
 }
 
 .hince-page .detail-summary__head {
     display: flex;
-
     align-items: flex-start;
     justify-content: space-between;
 
@@ -228,7 +215,6 @@
 
 .hince-page .detail-summary__head > div {
     min-width: 0;
-
     flex: 1;
 }
 
@@ -261,21 +247,17 @@
 
 .hince-page .detail-full-view {
     display: inline-flex;
-
     align-items: center;
     justify-content: center;
 
     flex-shrink: 0;
-
     gap: 0.35vw;
 
     width: 10.8vw;
     height: 4.15vw;
-
     min-height: 42px;
 
     padding: 0 0.6vw;
-
     box-sizing: border-box;
 
     border: 1px solid var(--detail-pink);
@@ -290,7 +272,6 @@
     line-height: 1;
 
     white-space: nowrap;
-
     cursor: pointer;
 
     transition:
@@ -300,11 +281,9 @@
 
 .hince-page .detail-full-view__icon {
     display: block;
-
     flex-shrink: 0;
 
     width: 1vw;
-
     aspect-ratio: 1;
 
     background: currentColor;
@@ -343,10 +322,7 @@
 .hince-page .detail-specs {
     display: grid;
 
-    grid-template-columns:
-        minmax(0, 9vw)
-        minmax(0, 9vw)
-        minmax(0, 1fr);
+    grid-template-columns: minmax(0, 9vw) minmax(0, 9vw) minmax(0, 1fr);
 
     gap: 1.8vw;
 
@@ -381,7 +357,6 @@
 
 .hince-page .detail-typo {
     display: flex;
-
     flex-direction: column;
 
     gap: 0.35vw;
@@ -391,7 +366,6 @@
     display: grid;
 
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     align-items: start;
 
     gap: 0.7vw;
@@ -411,13 +385,11 @@
 
 .hince-page .detail-typo__row--suit {
     font-family: "SUIT", var(--mainKor-font, "Pretendard"), sans-serif;
-
     font-size: 1.03vw;
 }
 
 .hince-page .detail-typo__letters {
     color: #997d8c;
-
     font-size: 0.83em;
 }
 
@@ -431,11 +403,9 @@
     display: grid;
 
     grid-template-columns: repeat(3, 6.2vw);
-
     gap: 1.85vw;
 
     margin: 1.7vw 0 0;
-
     padding: 0;
 
     list-style: none;
@@ -445,7 +415,6 @@
     min-width: 0;
 
     text-align: center;
-
     font-size: 0.95vw;
     font-weight: 400;
     line-height: 1.22;
@@ -462,7 +431,6 @@
     margin-bottom: 0.4vw;
 
     border-radius: 0.45vw;
-
     background: var(--swatch);
 }
 
@@ -470,7 +438,6 @@
 
 .hince-page .detail-wall {
     width: 100%;
-
     margin: 2.5vw 0 0;
 }
 
@@ -484,17 +451,29 @@
 /* Full View Gallery */
 
 .hince-page .detail-gallery {
+    position: fixed;
+    inset: 0;
+
     width: min(86vw, 1240px);
+    height: fit-content;
 
     max-width: calc(100vw - 24px);
     max-height: calc(100svh - 32px);
+    max-height: calc(100dvh - 32px);
 
     box-sizing: border-box;
 
     margin: auto;
     padding: 0;
 
-    overflow: auto;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+
+    scrollbar-width: thin;
+    scrollbar-color: #ffa3cf #121212;
 
     border: 1px solid #ffa3cf;
     border-radius: 10px;
@@ -509,7 +488,6 @@
 
 .hince-page .detail-gallery::backdrop {
     background: rgba(0, 0, 0, 0.82);
-
     backdrop-filter: blur(7px);
 }
 
@@ -524,12 +502,10 @@
     z-index: 2;
 
     display: flex;
-
     align-items: center;
     justify-content: space-between;
 
     gap: 16px;
-
     padding: 16px 0;
 
     background: #121212;
@@ -548,8 +524,8 @@
     padding: 0 6px;
 
     border: 0;
-
     background: transparent;
+
     color: #ffa3cf;
 
     font-size: 34px;
@@ -562,7 +538,6 @@
     display: grid;
 
     justify-items: center;
-
     gap: 24px;
 }
 
@@ -587,31 +562,26 @@ html.hince-gallery-open {
 
     .hince-page .detail-content {
         width: 100%;
-
         margin-left: 0;
     }
 
     .hince-page .detail-category {
         margin-bottom: 28px;
-
         font-size: 28px;
     }
 
     .hince-page .detail-name {
         margin-bottom: 14px;
-
         font-size: 24px;
     }
 
     .hince-page .detail-hero {
         grid-template-columns: minmax(0, 1fr);
-
         gap: 24px;
     }
 
     .hince-page .detail-slider__controls {
         gap: 16px;
-
         margin-top: 12px;
     }
 
@@ -629,18 +599,15 @@ html.hince-gallery-open {
 
     .hince-page .detail-subtitle {
         margin-top: 6px;
-
         font-size: clamp(13px, 3.4vw, 20px);
     }
 
     .hince-page .detail-full-view {
         width: 112px;
         height: 38px;
-
         min-height: 38px;
 
         gap: 5px;
-
         font-size: 11px;
     }
 
@@ -667,7 +634,6 @@ html.hince-gallery-open {
     .hince-page .detail-specs dt,
     .hince-page .detail-palette h4 {
         margin-bottom: 8px;
-
         font-size: 15px;
     }
 
@@ -693,9 +659,7 @@ html.hince-gallery-open {
 
     .hince-page .detail-palette__list {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-
         gap: 12px;
-
         margin-top: 12px;
     }
 
@@ -705,9 +669,7 @@ html.hince-gallery-open {
 
     .hince-page .detail-palette__swatch {
         height: 42px;
-
         margin-bottom: 6px;
-
         border-radius: 5px;
     }
 

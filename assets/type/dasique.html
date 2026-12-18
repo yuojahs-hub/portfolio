@@ -21,6 +21,7 @@
         <link rel="stylesheet" href="../css/section/projectToggle.css" />
         <link rel="stylesheet" href="../css/section/footer.css" />
     </head>
+
     <body>
         <header id="header" class="site-header">
             <a class="header-logo" href="../../index.html" aria-label="YUJOA 홈">
@@ -55,10 +56,10 @@
                 </button>
 
                 <nav class="header-menu" id="header-menu" aria-label="주 메뉴" hidden>
-                    <a class="header-menu__link" href="about.html"> ABOUT </a>
+                    <a class="header-menu__link" href="about.html">ABOUT</a>
 
                     <div class="header-menu__project">
-                        <a class="header-menu__link" href="project.html"> PROJECT </a>
+                        <a class="header-menu__link" href="project.html">PROJECT</a>
 
                         <ul class="header-menu__categories">
                             <li>
@@ -111,7 +112,7 @@
                         </ul>
                     </div>
 
-                    <a class="header-menu__link" href="contact.html"> CONTACT </a>
+                    <a class="header-menu__link" href="contact.html">CONTACT</a>
                 </nav>
             </div>
         </header>
@@ -125,6 +126,7 @@
 
                     <div class="detail-hero">
                         <!-- Mockup -->
+
                         <div class="detail-image">
                             <img
                                 src="../img/mockup/img/dasiqueMockup1.jpg"
@@ -133,6 +135,7 @@
                         </div>
 
                         <!-- Project Information -->
+
                         <div class="detail-summary">
                             <div class="detail-summary__head">
                                 <div>
@@ -151,8 +154,7 @@
                                     aria-controls="detail-gallery-dialog"
                                 >
                                     <span>FULL VIEW</span>
-
-                                    <span class="detail-full-view__icon" aria-hidden="true"> </span>
+                                    <span class="detail-full-view__icon" aria-hidden="true"></span>
                                 </button>
                             </div>
 
@@ -189,20 +191,19 @@
 
                                         <div class="detail-typo__row">
                                             <img src="../img/Century.png" alt="Century" />
-
                                             <img src="../img/ABCD.png" alt="ABCD" />
                                         </div>
 
                                         <div class="detail-typo__row detail-typo__row--suit">
                                             <span>SUIT</span>
-
-                                            <span class="detail-typo__sample"> 가나다라 </span>
+                                            <span class="detail-typo__sample">가나다라</span>
                                         </div>
                                     </dd>
                                 </div>
                             </dl>
 
                             <!-- Color Palette -->
+
                             <section class="detail-palette" aria-labelledby="palette-title">
                                 <h4 id="palette-title">COLOR PALETTE</h4>
 
@@ -211,8 +212,7 @@
                                         <span
                                             class="detail-palette__swatch"
                                             style="--swatch: #dbf8ff"
-                                        >
-                                        </span>
+                                        ></span>
 
                                         <span>#DBF8FF</span>
                                         <span>Ice Blue</span>
@@ -222,8 +222,7 @@
                                         <span
                                             class="detail-palette__swatch"
                                             style="--swatch: #78aaff"
-                                        >
-                                        </span>
+                                        ></span>
 
                                         <span>#78AAFF</span>
                                         <span>Cornflower Blue</span>
@@ -233,8 +232,7 @@
                                         <span
                                             class="detail-palette__swatch"
                                             style="--swatch: #feffb6"
-                                        >
-                                        </span>
+                                        ></span>
 
                                         <span>#FEFFB6</span>
                                         <span>Lemon Yellow</span>
@@ -246,6 +244,7 @@
                 </section>
 
                 <!-- Full Mockup -->
+
                 <section class="detail-wall" aria-label="전체 목업">
                     <img
                         src="../img/mockup/img/dasiqueMockup2.jpg"
@@ -256,6 +255,7 @@
             </div>
 
             <!-- Project Toggle -->
+
             <nav class="project-toggle" aria-label="프로젝트 카테고리">
                 <div class="project-toggle__item" data-toggle-item="all">
                     <button
@@ -286,9 +286,7 @@
 
                     <div class="project-toggle__popover" id="project-toggle-video" hidden>
                         <button type="button" data-toggle-project="fwee">FWEE</button>
-
                         <button type="button" data-toggle-project="audition">AUDITION</button>
-
                         <button type="button" data-toggle-project="cell-fusion-c">
                             Cell Fusion C
                         </button>
@@ -335,10 +333,12 @@
             </nav>
 
             <!-- Full View Modal -->
+
             <dialog
                 class="detail-gallery"
                 id="detail-gallery-dialog"
                 aria-labelledby="detail-gallery-title"
+                data-lenis-prevent
             >
                 <div class="detail-gallery__inner">
                     <div class="detail-gallery__head">
@@ -365,6 +365,7 @@
         </main>
 
         <!-- FOOTER -->
+
         <footer id="footer" class="site-footer">
             <div class="footer-top">
                 <div class="footer-group">
@@ -411,6 +412,7 @@
                 <span>© 2026 YuJoa. Designed &amp; built by YuJoa.</span>
                 <span>DESIGN &amp; PUBLISHING</span>
             </div>
+
             <a href="#" class="footer__back-to-top" aria-label="맨 위로 이동">
                 <img src="../img/icon/arrow-top.png" alt="" />
             </a>
@@ -419,6 +421,7 @@
         <script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js"></script>
 
         <!-- SCRIPT -->
+
         <script src="../js/common.js"></script>
         <script src="../js/header.js"></script>
         <script src="../js/projectDetail.js"></script>
