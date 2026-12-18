@@ -196,22 +196,20 @@
     buttons.forEach((button) => {
         const category = button.dataset.filter;
 
-        button.addEventListener("click", (event) => {
+        button.addEventListener("click", () => {
             cancelHover();
 
-            if (category === "all") {
-                window.location.href = "project.html";
-                return;
-            }
+            const categoryLinks = {
+                all: "project.html",
+                video: "fwee.html",
+                design: "hince.html",
+                web: "bighit.html",
+            };
 
-            const mouseClick =
-                desktopHover.matches &&
-                (event.pointerType === "mouse" || (!event.pointerType && event.detail > 0));
+            const href = categoryLinks[category];
 
-            if (mouseClick) {
-                setOpenedCategory(category);
-            } else {
-                setOpenedCategory(openedCategory === category ? null : category);
+            if (href) {
+                window.location.href = href;
             }
         });
 
