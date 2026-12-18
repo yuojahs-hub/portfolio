@@ -498,3 +498,19 @@
 
     transform: none;
 }
+.project-toggle__popover button::after {
+    background: currentColor;
+
+    -webkit-mask: url("../../img/icon/arrow-rightTop-black.png") center / contain no-repeat;
+    mask: url("../../img/icon/arrow-rightTop-black.png") center / contain no-repeat;
+
+    filter: none;
+
+    transition: background-color 0.25s ease;
+}
+
+.project-toggle__popover
+    button:is(:hover, :active, :focus-visible, .is-current, [aria-current="page"])::after {
+    background-color: #ffa3cf;
+    filter: none;
+}

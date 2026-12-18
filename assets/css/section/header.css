@@ -645,3 +645,30 @@
         transition: none;
     }
 }
+/* Submenu Color */
+.site-header .header-menu .header-submenu a {
+    background: transparent;
+    color: #121212;
+}
+
+/* Hover & Current Page */
+.site-header
+    .header-menu
+    .header-submenu
+    a:is(:hover, :active, :focus-visible, .is-current, [aria-current="page"]) {
+    background: #121212;
+    color: #ffa3cf;
+    opacity: 1;
+}
+
+/* Submenu Arrow */
+.site-header .header-menu .header-submenu a::after {
+    background: currentColor;
+
+    -webkit-mask: url("../../img/icon/arrow-rightTop-black.png") center / contain no-repeat;
+    mask: url("../../img/icon/arrow-rightTop-black.png") center / contain no-repeat;
+
+    filter: none !important;
+
+    transition: background-color 0.25s ease;
+}
